@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Contacts Directory | STRATOS OPS</title>
+  <link href="../style.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;900&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#76777d",
+            "tertiary": "#000000",
+            "on-surface": "#191c1e",
+            "secondary-fixed": "#d8e2ff",
+            "tertiary-fixed-dim": "#b7c8e1",
+            "surface": "#f7f9fb",
+            "error": "#ba1a1a",
+            "on-background": "#191c1e",
+            "surface-tint": "#565e74",
+            "secondary-fixed-dim": "#adc6ff",
+            "on-secondary-container": "#fefcff",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#2d3133",
+            "surface-variant": "#e0e3e5",
+            "secondary-container": "#2170e4",
+            "primary-fixed": "#dae2fd",
+            "on-secondary-fixed-variant": "#004395",
+            "on-secondary-fixed": "#001a42",
+            "primary-fixed-dim": "#bec6e0",
+            "secondary": "#0058be",
+            "primary": "#000000",
+            "on-error": "#ffffff",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#45464d",
+            "tertiary-fixed": "#d3e4fe",
+            "tertiary-container": "#0b1c30",
+            "on-primary-fixed": "#131b2e",
+            "on-tertiary-fixed-variant": "#38485d",
+            "surface-container-low": "#f2f4f6",
+            "surface-container-highest": "#e0e3e5",
+            "on-tertiary-container": "#75859d",
+            "inverse-on-surface": "#eff1f3",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#0b1c30",
+            "outline-variant": "#c6c6cd",
+            "surface-dim": "#d8dadc",
+            "surface-bright": "#f7f9fb",
+            "primary-container": "#131b2e",
+            "on-primary-fixed-variant": "#3f465c",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "background": "#f7f9fb",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#bec6e0",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#7c839b",
+            "surface-container": "#eceef0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "xs": "4px",
+            "margin-desktop": "32px",
+            "gutter": "24px",
+            "xl": "48px",
+            "lg": "24px",
+            "base": "4px",
+            "md": "16px",
+            "margin-mobile": "16px",
+            "sm": "8px",
+            "max-width": "1440px"
+          },
+          "fontFamily": {
+            "label-md": ["Geist"],
+            "headline-md": ["Geist"],
+            "body-lg": ["Inter"],
+            "display-lg": ["Geist"],
+            "body-sm": ["Inter"],
+            "mono-sm": ["Geist Mono"],
+            "headline-lg-mobile": ["Geist"],
+            "headline-lg": ["Geist"],
+            "body-md": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body class="flex h-screen overflow-hidden text-on-surface bg-surface-dim selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+  
+  <!-- Navigation Drawer (Sidebar) -->
+  <div id="nav-drawer"
+    class="fixed top-0 left-0 h-full w-72 bg-surface-bright border-r border-outline-variant/30 z-50 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="h-16 flex items-center justify-between px-md border-b border-outline-variant/30">
+      <div class="flex items-center gap-sm">
+        <h2 class="text-headline-sm font-black text-primary tracking-tighter uppercase">Orbit Command</h2>
+      </div>
+      <button id="close-drawer-btn"
+        class="p-1 rounded-full hover:bg-surface-container transition-colors focus:outline-none flex items-center justify-center"
+        aria-label="Close Menu">
+        <span class="material-symbols-outlined text-primary text-[24px]">close</span>
+      </button>
+    </div>
+
+    <!-- Drawer Nav Content -->
+    <nav class="flex-1 py-md px-sm space-y-1 overflow-y-auto">
+      <!-- DASH -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../index.html" data-nav="dash">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+        <span class="font-label-caps text-[11px] tracking-wider">DASH</span>
+      </a>
+      <!-- MANIFEST -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../manifest-page/manifest.html" data-nav="manifest">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">receipt_long</span>
+        <span class="font-label-caps text-[11px] tracking-wider">MANIFEST</span>
+      </a>
+      <!-- ROSTER -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../roster-page/roster.html" data-nav="roster">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">group</span>
+        <span class="font-label-caps text-[11px] tracking-wider">ROSTER</span>
+      </a>
+      <!-- EQUIP -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../equipment-page/equip.html" data-nav="equip">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">precision_manufacturing</span>
+        <span class="font-label-caps text-[11px] tracking-wider">EQUIP</span>
+      </a>
+      <!-- CONTACTS -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="contact.html" data-nav="contacts">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">contact_page</span>
+        <span class="font-label-caps text-[11px] tracking-wider">CONTACTS</span>
+      </a>
+    </nav>
+
+    <!-- Drawer Footer -->
+    <div class="p-md border-t border-outline-variant/20 bg-surface-container-low/50">
+      <div class="flex items-center gap-md">
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary">
+          SO
+        </div>
+        <div>
+          <p class="text-[12px] font-bold text-primary">Sarah Officer</p>
+          <p class="text-[10px] text-on-surface-variant font-medium">Ops Coordinator</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawer-overlay"
+    class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-300">
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col overflow-hidden transition-all">
+    <!-- TopNavBar -->
+    <header class="glass-nav border-b border-outline-variant/30 shadow-sm z-10 flex justify-between items-center w-full px-margin-desktop h-16">
+      <div class="flex items-center gap-lg flex-1">
+        <button class="p-xs hover:bg-surface-container-high rounded-lg transition-colors mr-md" id="menu-btn">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="flex items-center bg-surface-container-low px-md py-sm rounded-lg border border-outline-variant w-full max-w-md group focus-within:ring-2 focus-within:ring-secondary/20 transition-all">
+          <span class="material-symbols-outlined text-on-surface-variant mr-sm group-focus-within:text-secondary transition-colors">search</span>
+          <input id="contact-search"
+            class="bg-transparent border-none focus:ring-0 text-body-sm w-full outline-none placeholder:text-on-surface-variant/50"
+            placeholder="Search contacts by name, email, role..." type="text">
+        </div>
+      </div>
+      <div class="flex items-center gap-md">
+        <button id="add-contact-btn"
+          class="flex items-center gap-xs px-md py-2 bg-secondary text-white hover:bg-secondary/90 transition-all rounded-lg font-bold text-[12px] uppercase tracking-wider shadow-sm active:scale-95">
+          <span class="material-symbols-outlined text-[18px]">person_add</span>
+          <span>Add Contact</span>
+        </button>
+        <div class="h-8 w-px bg-outline-variant mx-sm"></div>
+        <div class="flex items-center gap-sm cursor-pointer group">
+          <div class="text-right hidden xl:block">
+            <p class="font-label-md text-label-md text-on-surface font-bold leading-none">Sarah Officer</p>
+            <p class="text-[10px] uppercase tracking-wider text-secondary font-bold">Ops Coordinator</p>
+          </div>
+          <div class="relative">
+            <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold">
+              SO
+            </div>
+            <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-surface rounded-full"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex overflow-hidden">
+      <!-- Center operational directory grid (Sidebar replaced by horizontal pill navigation) -->
+      <main class="flex-1 overflow-y-auto custom-scrollbar p-lg bg-background">
+        <div class="max-w-[1440px] mx-auto space-y-lg">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-headline-md font-black text-primary tracking-tight uppercase italic">Operational Profiles</h2>
+              <p class="text-[11px] text-on-surface-variant font-medium">Manage corporate executives, crew rosters, FBO liaisons, and vendors.</p>
+            </div>
+            <div class="text-right text-[11px] font-bold text-secondary">
+              <span id="displaying-count">0</span> profiles found
+            </div>
+          </div>
+
+          <!-- Horizontal Department Navigation Pills -->
+          <div class="flex flex-wrap gap-sm bg-surface-container-lowest border border-outline-variant/30 p-2 rounded-xl shadow-sm">
+            <button data-dept="All" class="dept-btn flex items-center gap-2 px-md py-2 rounded-lg text-body-sm font-semibold transition-colors bg-secondary/10 text-secondary">
+              <span class="material-symbols-outlined text-[18px]">group</span>
+              <span>All Contacts</span>
+              <span id="count-all" class="text-[10px] bg-secondary/15 px-2 py-0.5 rounded font-bold">0</span>
+            </button>
+            <button data-dept="Corporate" class="dept-btn flex items-center gap-2 px-md py-2 rounded-lg text-body-sm font-medium transition-colors hover:bg-surface-container text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">corporate_fare</span>
+              <span>Executive / Corporate</span>
+              <span id="count-corporate" class="text-[10px] bg-surface-container px-2 py-0.5 rounded font-medium">0</span>
+            </button>
+            <button data-dept="Flight Ops" class="dept-btn flex items-center gap-2 px-md py-2 rounded-lg text-body-sm font-medium transition-colors hover:bg-surface-container text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">flight</span>
+              <span>Flight Crew / Ops</span>
+              <span id="count-flightops" class="text-[10px] bg-surface-container px-2 py-0.5 rounded font-medium">0</span>
+            </button>
+            <button data-dept="FBO Agent" class="dept-btn flex items-center gap-2 px-md py-2 rounded-lg text-body-sm font-medium transition-colors hover:bg-surface-container text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">fbo</span>
+              <span>FBO &amp; Airport Agents</span>
+              <span id="count-fbo" class="text-[10px] bg-surface-container px-2 py-0.5 rounded font-medium">0</span>
+            </button>
+            <button data-dept="Vendor" class="dept-btn flex items-center gap-2 px-md py-2 rounded-lg text-body-sm font-medium transition-colors hover:bg-surface-container text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+              <span>Logistics &amp; Vendors</span>
+              <span id="count-vendor" class="text-[10px] bg-surface-container px-2 py-0.5 rounded font-medium">0</span>
+            </button>
+          </div>
+
+          <!-- Grid of Contacts -->
+          <div id="contacts-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md">
+            <!-- Dynamic contacts will render here -->
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Contact Details Drawer -->
+      <aside id="details-drawer" class="w-96 bg-surface-container-lowest border-l border-outline-variant/40 flex flex-col flex-shrink-0 translate-x-full transition-transform duration-300 ease-in-out fixed right-0 top-16 bottom-0 z-30 shadow-2xl md:relative md:translate-x-0">
+        <!-- Drawer empty placeholder -->
+        <div id="drawer-empty" class="flex-1 flex flex-col items-center justify-center p-lg text-center space-y-sm">
+          <span class="material-symbols-outlined text-[48px] text-on-surface-variant/20">contact_page</span>
+          <p class="text-body-md font-bold text-on-surface-variant/60">No Profile Selected</p>
+          <p class="text-[11px] text-on-surface-variant/40">Select a contact profile card to view detailed travel logs, FBO map and security credentials.</p>
+        </div>
+
+        <!-- Drawer actual content -->
+        <div id="drawer-content" class="flex-1 flex flex-col overflow-hidden hidden">
+          <!-- Profile header -->
+          <div class="p-md border-b border-outline-variant/30 flex flex-col items-center text-center space-y-sm bg-surface-container-low/30">
+            <div class="relative">
+              <div id="drawer-avatar" class="w-16 h-16 rounded-full bg-secondary text-white font-bold text-xl flex items-center justify-center shadow">SO</div>
+              <span class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-surface rounded-full"></span>
+            </div>
+            <div>
+              <h3 id="drawer-name" class="font-headline-md text-[18px] font-black text-primary">Sarah Jenkins</h3>
+              <p id="drawer-title" class="text-body-sm font-semibold text-secondary">Global Travel Director</p>
+              <div class="mt-1">
+                <span id="drawer-dept-badge" class="px-2 py-0.5 bg-secondary/10 text-secondary text-[10px] font-bold rounded uppercase tracking-wider border border-secondary/20">Corporate</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrollable details list -->
+          <div class="flex-1 overflow-y-auto custom-scrollbar p-md space-y-md">
+            <!-- Contact info card -->
+            <div class="bg-surface-container-low/40 rounded-xl border border-outline-variant/30 p-sm space-y-sm">
+              <h4 class="text-[10px] font-bold uppercase text-on-surface-variant/70 tracking-widest border-b border-outline-variant/20 pb-1 flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[14px]">call</span>Contact Details
+              </h4>
+              <div class="space-y-sm text-body-sm">
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant/60">Email</span>
+                  <a id="drawer-email-link" href="#" class="hover:underline text-secondary font-bold"></a>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant/60">Phone</span>
+                  <a id="drawer-phone-link" href="#" class="hover:underline text-secondary font-bold"></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- APIS Passport details -->
+            <div id="drawer-apis-section" class="bg-surface-container-low/40 rounded-xl border border-outline-variant/30 p-sm space-y-sm">
+              <h4 class="text-[10px] font-bold uppercase text-on-surface-variant/70 tracking-widest border-b border-outline-variant/20 pb-1 flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[14px]">travel</span>Travel Documents (APIS)
+              </h4>
+              <div class="space-y-sm text-body-sm">
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant/60">Nationality</span>
+                  <span id="drawer-nationality" class="font-medium text-primary"></span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant/60">Passport No.</span>
+                  <span id="drawer-passport" class="font-mono text-primary font-bold"></span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant/60">Date of Birth</span>
+                  <span id="drawer-dob" class="font-medium text-primary"></span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-on-surface-variant/60">Doc Expiration</span>
+                  <span id="drawer-expiry" class="font-medium text-primary"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mock Maps Widget for FBO Agent locations -->
+            <div id="drawer-map-section" class="space-y-sm">
+              <h4 class="text-[10px] font-bold uppercase text-on-surface-variant/70 tracking-widest border-b border-outline-variant/20 pb-1 flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[14px]">map</span>Station Location
+              </h4>
+              <div class="relative w-full h-28 rounded-lg overflow-hidden bg-slate-200 border border-outline-variant">
+                <!-- Mock SVG Map Grid -->
+                <svg class="w-full h-full text-secondary-fixed/50" viewBox="0 0 100 40">
+                  <defs>
+                    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                      <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#e2e8f0" stroke-width="0.5"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid)" />
+                  <!-- Runway schematic -->
+                  <path d="M10 20 L90 20" stroke="#94a3b8" stroke-width="6" stroke-dasharray="2 2" fill="none" />
+                  <path d="M40 5 L60 35" stroke="#94a3b8" stroke-width="4" fill="none" />
+                  <!-- Pin icon -->
+                  <circle cx="50" cy="20" r="4" fill="#0058be" />
+                  <circle cx="50" cy="20" r="8" fill="none" stroke="#0058be" stroke-width="1" class="animate-ping" />
+                </svg>
+                <div class="absolute bottom-1 right-1 bg-black/75 backdrop-blur-sm text-[8px] text-white px-1.5 py-0.5 rounded font-mono font-black uppercase">FBO APEX WIDGET</div>
+              </div>
+            </div>
+
+            <!-- Timeline logs -->
+            <div class="space-y-sm">
+              <h4 class="text-[10px] font-bold uppercase text-on-surface-variant/70 tracking-widest border-b border-outline-variant/20 pb-1 flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[14px]">checklist</span>Operational Log
+              </h4>
+              <div class="space-y-sm text-body-sm relative pl-sm border-l border-outline-variant/50 ml-1">
+                <div class="space-y-0.5 relative">
+                  <div class="absolute -left-[11px] top-1.5 w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+                  <p class="font-bold text-xs text-primary leading-none">Security Cleared</p>
+                  <p class="text-[9px] text-on-surface-variant/60">APIS verification completed successfully.</p>
+                </div>
+                <div class="space-y-0.5 relative">
+                  <div class="absolute -left-[11px] top-1.5 w-1.5 h-1.5 bg-secondary rounded-full"></div>
+                  <p class="font-bold text-xs text-primary leading-none">Profile Synchronized</p>
+                  <p class="text-[9px] text-on-surface-variant/60">Contact data updated in Stratos network.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drawer footer actions -->
+          <div class="p-md border-t border-outline-variant/30 flex gap-sm bg-surface-container-low/30">
+            <button id="edit-contact-btn-drawer" class="flex-1 py-2 bg-surface-container-high hover:bg-surface-container-highest transition-colors rounded-lg border border-outline-variant font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-[16px]">edit</span>
+              Edit Profile
+            </button>
+            <button id="delete-contact-btn-drawer" class="flex-1 py-2 bg-error/10 hover:bg-error/20 text-error transition-colors rounded-lg border border-error/20 font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-[16px]">delete</span>
+              Delete Profile
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Add/Edit Contact Modal -->
+  <div class="fixed inset-0 z-50 hidden items-center justify-center p-md" id="contact-modal">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="modal-overlay"></div>
+    <div class="relative bg-surface-container-lowest border border-outline-variant rounded-xl shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in duration-200">
+      <div class="p-md px-lg border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-secondary" id="modal-icon">person_add</span>
+          <h3 class="font-label-md text-label-md font-bold text-primary uppercase tracking-wider" id="modal-title">Add New Contact</h3>
+        </div>
+        <button class="text-on-surface-variant hover:text-error transition-colors" id="close-modal-btn">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form id="contact-form" class="p-lg space-y-md">
+        <input type="hidden" id="contact-id">
+        <div class="grid grid-cols-2 gap-md">
+          <div class="col-span-2 space-y-xs">
+            <label class="font-mono-tech text-[10px] text-on-surface-variant/80 uppercase font-bold ml-1">Legal Full Name <span class="text-error font-bold">*</span></label>
+            <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-medium"
+              id="contact-name" type="text" placeholder="e.g. Elena Rostova" required>
+          </div>
+          <div class="space-y-xs">
+            <label class="font-mono-tech text-[10px] text-on-surface-variant/80 uppercase font-bold ml-1">Email Address <span class="text-error font-bold">*</span></label>
+            <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm"
+              id="contact-email" type="email" placeholder="e.g. elena@apex.com" required>
+          </div>
+          <div class="space-y-xs">
+            <label class="font-mono-tech text-[10px] text-on-surface-variant/80 uppercase font-bold ml-1">Phone Number</label>
+            <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm"
+              id="contact-phone" type="tel" placeholder="e.g. +1 (555) 902-8472">
+          </div>
+          <div class="space-y-xs">
+            <label class="font-mono-tech text-[10px] text-on-surface-variant/80 uppercase font-bold ml-1">Job Title / Role</label>
+            <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-medium"
+              id="contact-job-title" type="text" placeholder="e.g. Signature SEA Liaison">
+          </div>
+          <div class="space-y-xs">
+            <label class="font-mono-tech text-[10px] text-on-surface-variant/80 uppercase font-bold ml-1">Department / Category</label>
+            <select class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm py-2.5" id="contact-category">
+              <option value="Corporate">Corporate / Passenger</option>
+              <option value="Flight Ops">Flight Ops / Crew</option>
+              <option value="FBO Agent">FBO &amp; Airport Agent</option>
+              <option value="Vendor">Logistics &amp; Vendor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-sm pt-sm border-t border-outline-variant/30">
+          <h4 class="font-mono-tech text-[10px] font-bold text-primary uppercase tracking-widest">Travel &amp; APIS Credentials (Optional)</h4>
+          <div class="grid grid-cols-2 gap-md">
+            <div class="space-y-xs">
+              <label class="font-mono-tech text-[10px] text-on-surface-variant/80 uppercase font-bold ml-1">Passport Number</label>
+              <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-mono"
+                id="contact-passport" type="text" placeholder="e.g. US83729482">
+            </div>
+            <div class="space-y-xs">
+              <label class="font-mono-tech text-[10px] text-on-surface-variant/80 uppercase font-bold ml-1">Nationality</label>
+              <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm"
+                id="contact-nationality" type="text" placeholder="e.g. United States">
+            </div>
+            <div class="space-y-xs">
+              <label class="font-mono-tech text-[10px] text-on-surface-variant/80 uppercase font-bold ml-1">Date of Birth</label>
+              <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm"
+                id="contact-dob" type="date">
+            </div>
+            <div class="space-y-xs">
+              <label class="font-mono-tech text-[10px] text-on-surface-variant/80 uppercase font-bold ml-1">Passport Expiry</label>
+              <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm"
+                id="contact-expiry" type="date">
+            </div>
+          </div>
+        </div>
+
+        <div class="p-lg -mx-lg -mb-lg bg-surface-container-low/50 flex justify-end gap-md">
+          <button type="button" class="px-lg py-2.5 bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest transition-all rounded-lg text-on-surface font-bold text-[12px] uppercase tracking-wider" id="cancel-modal-btn">
+            Cancel
+          </button>
+          <button type="submit" class="px-lg py-2.5 bg-secondary text-white hover:bg-secondary/90 transition-all rounded-lg font-black text-[12px] uppercase tracking-wider shadow-lg">
+            Save Profile
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="fixed inset-0 z-[100] hidden items-center justify-center p-md" id="delete-confirmation-modal">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="document.getElementById('delete-confirmation-modal').classList.add('hidden'); document.getElementById('delete-confirmation-modal').classList.remove('flex')"></div>
+    <div
+      class="relative bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in duration-200">
+      <div class="p-lg border-b border-outline-variant bg-surface-container-low flex items-center gap-md">
+        <div class="w-10 h-10 bg-error/10 text-error flex items-center justify-center rounded-full">
+          <span class="material-symbols-outlined">warning</span>
+        </div>
+        <h3 class="font-headline-md text-[18px] font-black text-primary uppercase tracking-tight">Confirm Deletion</h3>
+      </div>
+      <div class="p-lg text-left">
+        <p class="text-on-surface-variant text-body-md">Are you sure you want to delete this contact profile? This action cannot be
+          undone and will affect current manifestations immediately.</p>
+      </div>
+      <div class="p-lg bg-surface-container-low/50 flex justify-end gap-md">
+        <button
+          class="px-lg py-2.5 bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest transition-all rounded-lg text-on-surface font-bold text-[12px] uppercase tracking-wider"
+          onclick="document.getElementById('delete-confirmation-modal').classList.add('hidden'); document.getElementById('delete-confirmation-modal').classList.remove('flex')">
+          Cancel
+        </button>
+        <button id="confirm-delete-btn"
+          class="px-lg py-2.5 bg-error text-white hover:bg-red-700 transition-all rounded-lg font-black text-[12px] uppercase tracking-wider shadow-lg">
+          Delete Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Toggle Navigation Drawer
+      const menuBtn = document.getElementById('menu-btn');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const drawerOverlay = document.getElementById('drawer-overlay');
+      const navDrawer = document.getElementById('nav-drawer');
+
+      function openDrawer() {
+        navDrawer.classList.remove('-translate-x-full');
+        navDrawer.classList.add('translate-x-0');
+        drawerOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        drawerOverlay.classList.add('opacity-100', 'pointer-events-auto');
+      }
+
+      function closeDrawer() {
+        navDrawer.classList.remove('translate-x-0');
+        navDrawer.classList.add('-translate-x-full');
+        drawerOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+        drawerOverlay.classList.add('opacity-0', 'pointer-events-none');
+      }
+
+      if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+      if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+      // Auto-highlight active nav link
+      const pathName = window.location.pathname.split('/').pop() || 'contact.html';
+      const drawerLinks = document.querySelectorAll('#nav-drawer nav a');
+      drawerLinks.forEach(link => {
+        const href = link.getAttribute('href') || '';
+        const hrefFile = href.split('/').pop();
+        if (hrefFile === pathName) {
+          link.classList.add('bg-primary/10', 'text-primary', 'font-black');
+          const icon = link.querySelector('.material-symbols-outlined');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+        }
+      });
+
+      // Data Model Sync
+      const STORAGE_KEY = 'aerolink_contacts';
+      
+      const INITIAL_CONTACTS = [
+        { id: 'emp-1', name: 'Alexander Wright', email: 'alex.wright@apex.com', phone: '+1 (555) 304-9849', type: 'Passenger', title: 'Chief Executive Officer', passport: 'US83729482', expiry: '2029-11-14', dob: '1974-05-12', nationality: 'United States', category: 'Corporate' },
+        { id: 'emp-2', name: 'Elena Rostova', email: 'elena.rostova@apex.com', phone: '+1 (555) 902-8374', type: 'Passenger', title: 'VP of Global Expansion', passport: 'RU19284021', expiry: '2027-08-22', dob: '1983-10-04', nationality: 'Russian Federation', category: 'Corporate' },
+        { id: 'emp-3', name: 'Marcus Vance', email: 'marcus.vance@apex.com', phone: '+1 (555) 233-8472', type: 'Passenger', title: 'Chief Technology Officer', passport: 'US47281938', expiry: '2026-07-10', dob: '1980-02-18', nationality: 'United States', category: 'Corporate' },
+        { id: 'emp-4', name: 'Sarah Jenkins', email: 'sarah.jenkins@apex.com', phone: '+1 (555) 902-8472', type: 'Passenger', title: 'Global Travel Director', passport: 'US90284729', expiry: '2031-03-25', dob: '1985-09-30', nationality: 'United States', category: 'Corporate' },
+        { id: 'emp-5', name: 'Kenji Sato', email: 'kenji.sato@apex.com', phone: '+1 (555) 832-7729', type: 'Passenger', title: 'Head of Asia Pacific', passport: 'JP48293849', expiry: '2028-12-05', dob: '1978-04-22', nationality: 'Japan', category: 'Corporate' },
+        { id: 'emp-6', name: 'Diana Prince', email: 'diana.prince@apex.com', phone: '+1 (555) 322-8409', type: 'Passenger', title: 'General Counsel', passport: 'US38294829', expiry: '2026-06-20', dob: '1981-11-03', nationality: 'United States', category: 'Corporate' },
+        { id: 'emp-7', name: 'David Miller', email: 'david.miller@apex.com', phone: '+1 (555) 438-9028', type: 'Passenger', title: 'Director of Security', passport: 'UK92830482', expiry: '2030-01-15', dob: '1976-08-14', nationality: 'United Kingdom', category: 'Corporate' },
+        { id: 'emp-8', name: 'Sophie Dubois', email: 'sophie.dubois@apex.com', phone: '+1 (555) 103-9938', type: 'Passenger', title: 'HR Lead Europe', passport: 'FR39281048', expiry: '2025-11-30', dob: '1989-07-25', nationality: 'France', category: 'Corporate' },
+        { id: 'fbo-1', name: 'Markus Vance', email: 'sea@signatureflight.com', phone: '+1 (206) 433-3500', type: 'FBO Liaison', title: 'Signature SEA Liaison', passport: '', expiry: '', dob: '', nationality: '', category: 'FBO Agent' },
+        { id: 'fbo-2', name: 'Atlantic LAX Duty Office', email: 'lax@atlanticaviation.com', phone: '+1 (310) 641-6665', type: 'FBO Agent', title: 'Duty Manager KLAX', passport: '', expiry: '', dob: '', nationality: '', category: 'FBO Agent' },
+        { id: 'ops-1', name: 'Sarah Officer', email: 's.officer@orbit.com', phone: '+1 (555) 902-1102', type: 'Flight Ops', title: 'Operations Coordinator', passport: 'US89274920', expiry: '2030-05-12', dob: '1992-06-18', nationality: 'United States', category: 'Flight Ops' },
+        { id: 'ops-2', name: 'Captain Michael Chen', email: 'm.chen@skyways.com', phone: '+1 (555) 873-6482', type: 'Pilot', title: 'Senior B737 Captain', passport: 'US48291049', expiry: '2032-10-14', dob: '1980-04-22', nationality: 'United States', category: 'Flight Ops' }
+      ];
+
+      function loadContacts() {
+        let saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_CONTACTS));
+          return INITIAL_CONTACTS;
+        }
+        
+        let contacts = JSON.parse(saved);
+        // Ensure category is back-propagated
+        contacts = contacts.map(c => {
+          if (!c.category) {
+            // Map based on type/role
+            const role = (c.type || c.role || '').toUpperCase();
+            if (role === 'FLIGHT OPS' || role === 'PILOT' || role === 'CREW') c.category = 'Flight Ops';
+            else if (role.includes('FBO') || role.includes('AGENT')) c.category = 'FBO Agent';
+            else if (role === 'VENDOR' || role === 'LOGISTICS') c.category = 'Vendor';
+            else c.category = 'Corporate';
+          }
+          if (!c.phone) {
+            c.phone = '+1 (555) 902-' + Math.floor(1000 + Math.random()*9000);
+          }
+          return c;
+        });
+        return contacts;
+      }
+
+      let activeDepartment = 'All';
+      let selectedContactId = null;
+
+      // Filter and Render Profiles
+      function renderProfiles() {
+        const contacts = loadContacts();
+        const searchQuery = document.getElementById('contact-search').value.toLowerCase().trim();
+
+        // Count departments
+        const allCount = contacts.length;
+        const corpCount = contacts.filter(c => c.category === 'Corporate').length;
+        const opsCount = contacts.filter(c => c.category === 'Flight Ops').length;
+        const fboCount = contacts.filter(c => c.category === 'FBO Agent').length;
+        const vendorCount = contacts.filter(c => c.category === 'Vendor').length;
+
+        document.getElementById('count-all').innerText = allCount;
+        document.getElementById('count-corporate').innerText = corpCount;
+        document.getElementById('count-flightops').innerText = opsCount;
+        document.getElementById('count-fbo').innerText = fboCount;
+        document.getElementById('count-vendor').innerText = vendorCount;
+
+        // Filter list
+        let filtered = contacts;
+        if (activeDepartment !== 'All') {
+          filtered = filtered.filter(c => c.category === activeDepartment);
+        }
+
+        if (searchQuery) {
+          filtered = filtered.filter(c => 
+            c.name.toLowerCase().includes(searchQuery) ||
+            (c.title && c.title.toLowerCase().includes(searchQuery)) ||
+            (c.email && c.email.toLowerCase().includes(searchQuery))
+          );
+        }
+
+        document.getElementById('displaying-count').innerText = filtered.length;
+
+        const grid = document.getElementById('contacts-grid');
+        grid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-surface-container-lowest border border-outline-variant rounded-xl p-xl text-center space-y-sm">
+              <span class="material-symbols-outlined text-[48px] text-on-surface-variant/30">search_off</span>
+              <p class="text-body-md font-bold text-on-surface-variant/60">No Contacts Found</p>
+              <p class="text-[11px] text-on-surface-variant/40">Try adjusting your search query or department filter.</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Update department buttons visual active state
+        const deptButtons = document.querySelectorAll('.dept-btn');
+        deptButtons.forEach(btn => {
+          const count = btn.querySelector('span[id^="count-"]');
+          if (btn.dataset.dept === activeDepartment) {
+            btn.classList.add('bg-secondary/10', 'text-secondary', 'font-semibold');
+            btn.classList.remove('hover:bg-surface-container', 'text-on-surface-variant', 'font-medium');
+            if (count) {
+              count.classList.add('bg-secondary/15', 'font-bold');
+              count.classList.remove('bg-surface-container');
+            }
+          } else {
+            btn.classList.remove('bg-secondary/10', 'text-secondary', 'font-semibold');
+            btn.classList.add('hover:bg-surface-container', 'text-on-surface-variant', 'font-medium');
+            if (count) {
+              count.classList.remove('bg-secondary/15', 'font-bold');
+              count.classList.add('bg-surface-container');
+            }
+          }
+        });
+
+        filtered.forEach(contact => {
+          const card = document.createElement('div');
+          
+          let cardBorder = (contact.id === selectedContactId) ? 'ring-2 ring-secondary' : 'border-outline-variant/30';
+          let avatarInitials = contact.name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
+          
+          let badgeColorClass = 'bg-surface-container-high text-on-surface-variant';
+          if (contact.category === 'Corporate') badgeColorClass = 'bg-blue-100 text-blue-700 border-blue-200';
+          else if (contact.category === 'Flight Ops') badgeColorClass = 'bg-green-100 text-green-700 border-green-200';
+          else if (contact.category === 'FBO Agent') badgeColorClass = 'bg-purple-100 text-purple-700 border-purple-200';
+          else if (contact.category === 'Vendor') badgeColorClass = 'bg-amber-100 text-amber-700 border-amber-200';
+
+          card.className = `bg-surface-container-lowest border ${cardBorder} rounded-xl p-md flex flex-col justify-between hover:shadow-md transition-all cursor-pointer hover:scale-[1.01] duration-200`;
+          card.onclick = () => selectContact(contact.id);
+          
+          card.innerHTML = `
+            <div class="space-y-md">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center gap-md">
+                  <div class="w-12 h-12 rounded-full bg-secondary/10 text-secondary flex items-center justify-center font-bold text-[14px]">
+                    ${avatarInitials}
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-[14px] text-primary leading-snug">${contact.name}</h4>
+                    <p class="text-[11px] font-semibold text-on-surface-variant/80">${contact.title || 'No Title'}</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border ${badgeColorClass}">
+                  ${contact.category}
+                </span>
+              </div>
+
+              <div class="space-y-1.5 border-t border-outline-variant/20 pt-md text-body-sm text-on-surface-variant">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-outline">mail</span>
+                  <a href="mailto:${contact.email}" class="hover:underline text-secondary font-medium truncate">${contact.email}</a>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-outline">phone</span>
+                  <a href="tel:${contact.phone}" class="hover:underline text-secondary font-medium">${contact.phone}</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-md pt-sm flex justify-between items-center border-t border-outline-variant/10">
+              <button class="flex items-center gap-xs text-[11px] font-black text-secondary uppercase tracking-widest hover:text-secondary/80 transition-colors">
+                View Profile &amp; Logs <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              </button>
+              <div class="flex items-center gap-xs">
+                <button onclick="event.stopPropagation(); editContact('${contact.id}')" class="p-1 hover:bg-surface-container rounded text-on-surface-variant hover:text-secondary transition-colors" title="Edit Contact">
+                  <span class="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+                <button onclick="event.stopPropagation(); deleteContact('${contact.id}')" class="p-1 hover:bg-error/10 rounded text-on-surface-variant hover:text-error transition-colors" title="Delete Contact">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
+            </div>
+          `;
+          
+          grid.appendChild(card);
+        });
+
+        // Sync right details drawer
+        if (selectedContactId) {
+          const contact = contacts.find(c => c.id === selectedContactId);
+          if (contact) {
+            renderDetailsDrawer(contact);
+          } else {
+            closeDetailsDrawer();
+          }
+        }
+      }
+
+      // Department Selection Filter
+      deptButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDepartment = btn.dataset.dept;
+          renderProfiles();
+        });
+      });
+
+      // Quick Search input listener
+      document.getElementById('contact-search').addEventListener('input', renderProfiles);
+
+      // Select Profile
+      function selectContact(id) {
+        selectedContactId = id;
+        renderProfiles();
+      }
+
+      function renderDetailsDrawer(contact) {
+        document.getElementById('drawer-empty').classList.add('hidden');
+        document.getElementById('drawer-content').classList.remove('hidden');
+
+        document.getElementById('drawer-name').innerText = contact.name;
+        document.getElementById('drawer-title').innerText = contact.title || 'No Title Specified';
+        
+        let badge = document.getElementById('drawer-dept-badge');
+        badge.innerText = contact.category;
+        badge.className = `px-2 py-0.5 text-[10px] font-bold rounded uppercase tracking-wider border inline-block `;
+        if (contact.category === 'Corporate') badge.className += 'bg-blue-100 text-blue-700 border-blue-200';
+        else if (contact.category === 'Flight Ops') badge.className += 'bg-green-100 text-green-700 border-green-200';
+        else if (contact.category === 'FBO Agent') badge.className += 'bg-purple-100 text-purple-700 border-purple-200';
+        else if (contact.category === 'Vendor') badge.className += 'bg-amber-100 text-amber-700 border-amber-200';
+
+        document.getElementById('drawer-avatar').innerText = contact.name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
+        
+        document.getElementById('drawer-email-link').innerText = contact.email;
+        document.getElementById('drawer-email-link').href = `mailto:${contact.email}`;
+        document.getElementById('drawer-phone-link').innerText = contact.phone;
+        document.getElementById('drawer-phone-link').href = `tel:${contact.phone}`;
+
+        // Map section display
+        const mapSection = document.getElementById('drawer-map-section');
+        if (contact.category === 'FBO Agent' || contact.category === 'Vendor') {
+          mapSection.classList.remove('hidden');
+        } else {
+          mapSection.classList.add('hidden');
+        }
+
+        // Travel docs section display
+        const apisSection = document.getElementById('drawer-apis-section');
+        if (contact.passport || contact.nationality || contact.dob) {
+          apisSection.classList.remove('hidden');
+          document.getElementById('drawer-nationality').innerText = contact.nationality || 'Not Specified';
+          document.getElementById('drawer-passport').innerText = contact.passport || 'Not Specified';
+          document.getElementById('drawer-dob').innerText = contact.dob || 'Not Specified';
+          document.getElementById('drawer-expiry').innerText = contact.expiry || 'Not Specified';
+        } else {
+          apisSection.classList.add('hidden');
+        }
+
+        // Slide Drawer out if hidden (for responsive viewports)
+        const drawer = document.getElementById('details-drawer');
+        drawer.classList.remove('translate-x-full');
+      }
+
+      function closeDetailsDrawer() {
+        document.getElementById('drawer-empty').classList.remove('hidden');
+        document.getElementById('drawer-content').classList.add('hidden');
+        selectedContactId = null;
+        
+        // Slide drawer back
+        const drawer = document.getElementById('details-drawer');
+        drawer.classList.add('translate-x-full');
+      }
+
+      // Add/Edit Contact Modal Handlers
+      const modal = document.getElementById('contact-modal');
+      const addContactBtn = document.getElementById('add-contact-btn');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const cancelModalBtn = document.getElementById('cancel-modal-btn');
+      const contactForm = document.getElementById('contact-form');
+
+      function showModal(title, isEdit = false) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-icon').innerText = isEdit ? 'edit_square' : 'person_add';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function hideModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        contactForm.reset();
+        document.getElementById('contact-id').value = '';
+      }
+
+      if (addContactBtn) {
+        addContactBtn.addEventListener('click', () => {
+          showModal('Add New Contact profile', false);
+        });
+      }
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', hideModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', hideModal);
+
+      // Submit modal form
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const id = document.getElementById('contact-id').value;
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const phone = document.getElementById('contact-phone').value.trim();
+        const title = document.getElementById('contact-job-title').value.trim();
+        const category = document.getElementById('contact-category').value;
+        
+        const passport = document.getElementById('contact-passport').value.trim();
+        const nationality = document.getElementById('contact-nationality').value.trim();
+        const dob = document.getElementById('contact-dob').value;
+        const expiry = document.getElementById('contact-expiry').value;
+
+        const contacts = loadContacts();
+
+        if (id) {
+          // Edit Contact
+          const contact = contacts.find(c => c.id === id);
+          if (contact) {
+            contact.name = name;
+            contact.email = email;
+            contact.phone = phone;
+            contact.title = title;
+            contact.category = category;
+            contact.type = category === 'Corporate' ? 'Passenger' : category;
+            contact.passport = passport;
+            contact.nationality = nationality;
+            contact.dob = dob;
+            contact.expiry = expiry;
+          }
+        } else {
+          // Add Contact
+          const newId = 'emp-' + Math.floor(1000 + Math.random() * 9000);
+          contacts.push({
+            id: newId,
+            name: name,
+            email: email,
+            phone: phone || '+1 (555) 902-' + Math.floor(1000 + Math.random()*9000),
+            title: title || 'Staff Profile',
+            category: category,
+            type: category === 'Corporate' ? 'Passenger' : category,
+            passport: passport,
+            nationality: nationality,
+            dob: dob,
+            expiry: expiry
+          });
+          selectedContactId = newId;
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
+        window.dispatchEvent(new Event('storage'));
+        hideModal();
+        renderProfiles();
+      });
+
+      // Refactored Edit and Delete functions exposed to window for inline HTML onclick calls
+      function editContact(id) {
+        const contacts = loadContacts();
+        const contact = contacts.find(c => c.id === id);
+        if (!contact) return;
+
+        document.getElementById('contact-id').value = contact.id;
+        document.getElementById('contact-name').value = contact.name;
+        document.getElementById('contact-email').value = contact.email;
+        document.getElementById('contact-phone').value = contact.phone || '';
+        document.getElementById('contact-job-title').value = contact.title || '';
+        document.getElementById('contact-category').value = contact.category;
+
+        document.getElementById('contact-passport').value = contact.passport || '';
+        document.getElementById('contact-nationality').value = contact.nationality || '';
+        document.getElementById('contact-dob').value = contact.dob || '';
+        document.getElementById('contact-expiry').value = contact.expiry || '';
+
+        showModal('Edit Contact Profile', true);
+      }
+      window.editContact = editContact;
+
+      function deleteContact(id) {
+        const deleteModal = document.getElementById('delete-confirmation-modal');
+        deleteModal.dataset.deleteId = id;
+        deleteModal.classList.remove('hidden');
+        deleteModal.classList.add('flex');
+      }
+      window.deleteContact = deleteContact;
+
+      // Custom Delete Confirmation Modal confirm click
+      const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+      if (confirmDeleteBtn) {
+        confirmDeleteBtn.addEventListener('click', () => {
+          const deleteModal = document.getElementById('delete-confirmation-modal');
+          const id = deleteModal.dataset.deleteId;
+          if (!id) return;
+
+          const contacts = loadContacts();
+          const filtered = contacts.filter(c => c.id !== id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+          
+          // Dispatch storage event so other pages sync
+          window.dispatchEvent(new Event('storage'));
+
+          if (selectedContactId === id) {
+            closeDetailsDrawer();
+          }
+
+          deleteModal.classList.add('hidden');
+          deleteModal.classList.remove('flex');
+          renderProfiles();
+        });
+      }
+
+      // Edit Profile Drawer Handler
+      document.getElementById('edit-contact-btn-drawer').addEventListener('click', () => {
+        if (selectedContactId) {
+          editContact(selectedContactId);
+        }
+      });
+
+      // Delete Profile Drawer Handler
+      document.getElementById('delete-contact-btn-drawer').addEventListener('click', () => {
+        if (selectedContactId) {
+          deleteContact(selectedContactId);
+        }
+      });
+
+      // Setup window listener for Storage changes
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY) {
+          renderProfiles();
+        }
+      });
+
+      // Initial render
+      renderProfiles();
+    });
+  </script>
+</body>
+
+</html>

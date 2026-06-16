@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html class="light" lang="en" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet">
+    <link href="../style.css" rel="stylesheet">
+    <link href="css/manifest.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#45464d",
+                        "error-container": "#ffdad6",
+                        "outline": "#76777d",
+                        "on-secondary-container": "#fefcff",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-container": "#75859d",
+                        "secondary": "#0058be",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-secondary-fixed": "#001a42",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "on-primary-fixed": "#131b2e",
+                        "primary": "#000000",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#191c1e",
+                        "surface-dim": "#d8dadc",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#2170e4",
+                        "error": "#ba1a1a",
+                        "background": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container": "#eceef0",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#0b1c30",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "surface-tint": "#565e74",
+                        "surface": "#f7f9fb",
+                        "primary-fixed": "#dae2fd",
+                        "primary-container": "#131b2e",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-tertiary-fixed-variant": "#38485d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "margin-desktop": "40px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+
+</head>
+
+<body class="flex h-screen overflow-hidden text-on-surface bg-surface-dim">
+  <!-- Navigation Drawer (Sidebar) -->
+  <div id="nav-drawer"
+    class="fixed top-0 left-0 h-full w-72 bg-surface-bright border-r border-outline-variant/30 z-50 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="h-16 flex items-center justify-between px-md border-b border-outline-variant/30">
+      <div class="flex items-center gap-sm">
+        <h2 class="text-headline-sm font-black text-primary tracking-tighter uppercase">Orbit Command</h2>
+      </div>
+      <button id="close-drawer-btn"
+        class="p-1 rounded-full hover:bg-surface-container transition-colors focus:outline-none flex items-center justify-center"
+        aria-label="Close Menu">
+        <span class="material-symbols-outlined text-primary text-[24px]">close</span>
+      </button>
+    </div>
+
+    <!-- Drawer Nav Content -->
+    <nav class="flex-1 py-md px-sm space-y-1 overflow-y-auto">
+      <!-- DASH -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../index.html" data-nav="dash">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+        <span class="font-label-caps text-[11px] tracking-wider">DASH</span>
+      </a>
+      <!-- MANIFEST -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="manifest.html" data-nav="manifest">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">receipt_long</span>
+        <span class="font-label-caps text-[11px] tracking-wider">MANIFEST</span>
+      </a>
+      <!-- ROSTER -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../roster-page/roster.html" data-nav="roster">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">group</span>
+        <span class="font-label-caps text-[11px] tracking-wider">ROSTER</span>
+      </a>
+      <!-- EQUIP -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../equipment-page/equip.html" data-nav="equip">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">precision_manufacturing</span>
+        <span class="font-label-caps text-[11px] tracking-wider">EQUIP</span>
+      </a>
+      <!-- CONTACTS -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../contact-page/contact.html" data-nav="contacts">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">contact_page</span>
+        <span class="font-label-caps text-[11px] tracking-wider">CONTACTS</span>
+      </a>
+    </nav>
+
+    <!-- Drawer Footer -->
+    <div class="p-md border-t border-outline-variant/20 bg-surface-container-low/50">
+      <div class="flex items-center gap-md">
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary">
+          SO
+        </div>
+        <div>
+          <p class="text-[12px] font-bold text-primary">Sarah Officer</p>
+          <p class="text-[10px] text-on-surface-variant font-medium">Ops Coordinator</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawer-overlay"
+    class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-300">
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col pt-16 overflow-hidden transition-all">
+    <!-- TopNavBar -->
+    <header class="fixed top-0 w-full z-50 flex justify-between items-center px-md h-16 glass-nav border-b border-outline-variant/30">
+      <div class="flex justify-between items-center w-full max-w-[1600px] mx-auto">
+        <div class="flex items-center gap-sm">
+          <button id="menu-btn"
+            class="p-1 rounded-full hover:bg-surface-container cursor-pointer transition-colors focus:outline-none flex items-center justify-center"
+            aria-label="Open Menu">
+            <span class="material-symbols-outlined text-primary text-[24px]">menu</span>
+          </button>
+          <h1 class="text-headline-sm font-black text-primary tracking-tighter uppercase">H&K Charter Management</h1>
+        </div>
+        <div class="flex items-center gap-md">
+          <div class="relative p-1 rounded-full hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-primary"
+              style="font-variation-settings: 'FILL' 0;">notifications</span>
+            <span class="absolute top-1 right-1 w-2.5 h-2.5 gradient-orange rounded-full ring-2 ring-surface"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+        <!-- Content Canvas -->
+        <main class="flex-1 overflow-y-auto p-lg bg-background custom-scrollbar">
+            <div class="max-w-[1600px] mx-auto space-y-lg">
+                <!-- Page Header -->
+                <div class="flex justify-between items-end">
+                    <div>
+                        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Flight Manifests</h2>
+                    </div>
+                    <div class="flex gap-sm">
+                        <div class="flex bg-surface-container rounded-lg p-1">
+                            <button id="filterActiveBtn" onclick="setTripFilter('active')"
+                                class="px-md py-xs bg-surface-container-lowest shadow-sm rounded-md font-label-md text-label-md text-on-surface">Active</button>
+                            <button id="filterArchiveBtn" onclick="setTripFilter('archive')"
+                                class="px-md py-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface">Archive</button>
+                        </div>
+                        <button
+                            class="bg-primary text-on-primary px-lg py-md rounded-lg font-label-md text-label-md flex items-center gap-sm shadow-sm hover:shadow-md transition-all active:scale-95"
+                            onclick="openModal('newTripModal')">
+                            <span class="material-symbols-outlined">add_task</span>
+                            New Trip
+                        </button>
+                    </div>
+                </div>
+                <!-- Trip Groups Container -->
+                <div class="space-y-md" id="tripGroupsContainer">
+                    <div
+                        class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm animate-in fade-in slide-in-from-top-4 duration-500">
+                        <div onclick="toggleTrip(this)"
+                            class="bg-surface-container-low px-lg py-md flex items-center justify-between cursor-pointer hover:bg-surface-container transition-colors group">
+                            <div class="flex items-center gap-lg">
+                                <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 inline-block">expand_more</span>
+                                <div class="flex items-center gap-sm">
+                                    <span class="font-headline-sm text-headline-sm font-bold text-primary">Trip
+                                        #T-8800</span>
+                                    <span
+                                        class="px-sm py-0.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded uppercase">Executive</span>
+                                </div>
+                                <div class="h-4 w-[1px] bg-outline-variant"></div>
+                                <span class="font-body-md text-body-md text-on-surface-variant">2 Segments • Executive
+                                    European Tour • Jul 24 - Jul 28</span>
+                            </div>
+                            <div class="flex gap-sm">
+                                <button class="p-xs text-on-surface-variant hover:text-primary transition-colors"><span
+                                        class="material-symbols-outlined">edit</span></button>
+                                <button class="p-xs text-on-surface-variant hover:text-primary transition-colors"><span
+                                        class="material-symbols-outlined">more_vert</span></button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-surface-container-low/50">
+                                    <tr class="">
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Segment #</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Route</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Flight #</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Aircraft</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            PAX</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Weight Load</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Status</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Updates</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">
+                                            Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        class="hover:bg-primary/5 transition-soft border-b border-outline-variant last:border-0">
+                                        <td class="px-lg py-md font-body-sm">Seg 1</td>
+                                        <td class="px-lg py-md">
+                                            <div class="font-data-mono text-data-mono font-bold">KTEB - EGLL</div>
+                                        </td>
+                                        <td class="px-lg py-md font-body-md font-semibold">AM402</td>
+                                        <td class="px-lg py-md font-body-sm">N880GL</td>
+                                        <td class="px-lg py-md font-body-sm">12</td>
+                                        <td class="px-lg py-md">
+                                            <div class="relative w-8 h-8 flex items-center justify-center"><svg
+                                                    class="w-full h-full -rotate-90">
+                                                    <circle cx="16" cy="16" r="14" stroke="currentColor"
+                                                        stroke-width="3" fill="transparent"
+                                                        class="text-surface-container-highest"></circle>
+                                                    <circle cx="16" cy="16" r="14" stroke="currentColor"
+                                                        stroke-width="3" fill="transparent" stroke-dasharray="88"
+                                                        stroke-dashoffset="22" class="text-primary"></circle>
+                                                </svg><span class="absolute text-[8px] font-bold">75%</span></div>
+                                        </td>
+                                        <td class="px-lg py-md"><span
+                                                class="px-sm py-1 bg-green-100 text-green-700 border-green-200 text-[10px] font-bold rounded-full border">CLEARED</span>
+                                        </td>
+                                        <td class="px-lg py-md"><span
+                                                class="px-sm py-0.5 bg-blue-100 text-blue-700 text-[10px] font-bold rounded uppercase">2
+                                                New Updates</span></td>
+                                        <td class="px-lg py-md text-right"><button
+                                                class="text-primary font-label-md hover:underline"
+                                                onclick="openManifestEditor('T-8800', 'S1')">View Manifest</button></td>
+                                    </tr>
+
+                                    <tr
+                                        class="hover:bg-primary/5 transition-soft border-b border-outline-variant last:border-0">
+                                        <td class="px-lg py-md font-body-sm">Seg 2</td>
+                                        <td class="px-lg py-md">
+                                            <div class="font-data-mono text-data-mono font-bold">EGLL - LFMN</div>
+                                        </td>
+                                        <td class="px-lg py-md font-body-md font-semibold">AM403</td>
+                                        <td class="px-lg py-md font-body-sm">N880GL</td>
+                                        <td class="px-lg py-md font-body-sm">10</td>
+                                        <td class="px-lg py-md">
+                                            <div class="relative w-8 h-8 flex items-center justify-center"><svg
+                                                    class="w-full h-full -rotate-90">
+                                                    <circle cx="16" cy="16" r="14" stroke="currentColor"
+                                                        stroke-width="3" fill="transparent"
+                                                        class="text-surface-container-highest"></circle>
+                                                    <circle cx="16" cy="16" r="14" stroke="currentColor"
+                                                        stroke-width="3" fill="transparent" stroke-dasharray="88"
+                                                        stroke-dashoffset="44" class="text-blue-600"></circle>
+                                                </svg><span class="absolute text-[8px] font-bold">50%</span></div>
+                                        </td>
+                                        <td class="px-lg py-md"><span
+                                                class="px-sm py-1 bg-amber-100 text-amber-700 border-amber-200 text-[10px] font-bold rounded-full border">PENDING</span>
+                                        </td>
+                                        <td class="px-lg py-md">
+                                            <div
+                                                class="flex items-center gap-xs text-green-700 font-label-md text-[10px]">
+                                                <span class="material-symbols-outlined text-sm">check_circle</span>Up to
+                                                date
+                                            </div>
+                                        </td>
+                                        <td class="px-lg py-md text-right"><button
+                                                class="text-primary font-label-md hover:underline"
+                                                onclick="openManifestEditor('T-8800', 'S2')">View Manifest</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm animate-in fade-in slide-in-from-top-4 duration-500">
+                        <div onclick="toggleTrip(this)"
+                            class="bg-surface-container-low px-lg py-md flex items-center justify-between cursor-pointer hover:bg-surface-container transition-colors group">
+                            <div class="flex items-center gap-lg">
+                                <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 inline-block">expand_more</span>
+                                <div class="flex items-center gap-sm">
+                                    <span class="font-headline-sm text-headline-sm font-bold text-primary">Trip
+                                        #T-9241</span>
+                                    <span
+                                        class="px-sm py-0.5 bg-tertiary-fixed text-on-tertiary-container text-[10px] font-bold rounded uppercase">Charter</span>
+                                </div>
+                                <div class="h-4 w-[1px] bg-outline-variant"></div>
+                                <span class="font-body-md text-body-md text-on-surface-variant">1 Segment • Vegas
+                                    Charter • Jul 25</span>
+                            </div>
+                            <div class="flex gap-sm">
+                                <button class="p-xs text-on-surface-variant hover:text-primary transition-colors"><span
+                                        class="material-symbols-outlined">edit</span></button>
+                                <button class="p-xs text-on-surface-variant hover:text-primary transition-colors"><span
+                                        class="material-symbols-outlined">more_vert</span></button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-surface-container-low/50">
+                                    <tr class="">
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Segment #</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Route</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Flight #</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Aircraft</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            PAX</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Weight Load</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Status</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Updates</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">
+                                            Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        class="hover:bg-primary/5 transition-soft border-b border-outline-variant last:border-0">
+                                        <td class="px-lg py-md font-body-sm">Seg 1</td>
+                                        <td class="px-lg py-md">
+                                            <div class="font-data-mono text-data-mono font-bold">KVNY - KLAS</div>
+                                        </td>
+                                        <td class="px-lg py-md font-body-md font-semibold">AM910</td>
+                                        <td class="px-lg py-md font-body-sm">N350CH</td>
+                                        <td class="px-lg py-md font-body-sm">6</td>
+                                        <td class="px-lg py-md">
+                                            <div class="relative w-8 h-8 flex items-center justify-center"><svg
+                                                    class="w-full h-full -rotate-90">
+                                                    <circle cx="16" cy="16" r="14" stroke="currentColor"
+                                                        stroke-width="3" fill="transparent"
+                                                        class="text-surface-container-highest"></circle>
+                                                    <circle cx="16" cy="16" r="14" stroke="currentColor"
+                                                        stroke-width="3" fill="transparent" stroke-dasharray="88"
+                                                        stroke-dashoffset="60" class="text-primary"></circle>
+                                                </svg><span class="absolute text-[8px] font-bold">32%</span></div>
+                                        </td>
+                                        <td class="px-lg py-md"><span
+                                                class="px-sm py-1 bg-green-100 text-green-700 border-green-200 text-[10px] font-bold rounded-full border">CLEARED</span>
+                                        </td>
+                                        <td class="px-lg py-md">
+                                            <div
+                                                class="flex items-center gap-xs text-green-700 font-label-md text-[10px]">
+                                                <span class="material-symbols-outlined text-sm">check_circle</span>Up to
+                                                date
+                                            </div>
+                                        </td>
+                                        <td class="px-lg py-md text-right"><button
+                                                class="text-primary font-label-md hover:underline"
+                                                onclick="openManifestEditor('T-9241', 'S3')">View Manifest</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm animate-in fade-in slide-in-from-top-4 duration-500">
+                        <div onclick="toggleTrip(this)"
+                            class="bg-surface-container-low px-lg py-md flex items-center justify-between cursor-pointer hover:bg-surface-container transition-colors group">
+                            <div class="flex items-center gap-lg">
+                                <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 inline-block">expand_more</span>
+                                <div class="flex items-center gap-sm">
+                                    <span class="font-headline-sm text-headline-sm font-bold text-primary">Trip
+                                        #T-4640</span>
+                                    <span
+                                        class="px-sm py-0.5 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded uppercase">New
+                                        Trip</span>
+                                </div>
+                                <div class="h-4 w-[1px] bg-outline-variant"></div>
+                                <span class="font-body-md text-body-md text-on-surface-variant">1 Segment • Gerwefe
+                                    Support • 2026-06-17</span>
+                            </div>
+                            <div class="flex gap-sm">
+                                <button class="p-xs text-on-surface-variant hover:text-primary transition-colors"><span
+                                        class="material-symbols-outlined">edit</span></button>
+                                <button class="p-xs text-on-surface-variant hover:text-primary transition-colors"><span
+                                        class="material-symbols-outlined">more_vert</span></button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-surface-container-low/50">
+                                    <tr class="">
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Segment #</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Route</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Flight #</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Aircraft</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            PAX</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Weight Load</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Status</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                            Updates</th>
+                                        <th
+                                            class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">
+                                            Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        class="hover:bg-primary/5 transition-soft border-b border-outline-variant last:border-0">
+                                        <td class="px-lg py-md font-body-sm">Seg 1</td>
+                                        <td class="px-lg py-md">
+                                            <div class="font-data-mono text-data-mono font-bold">DFGFW - RWEFWR</div>
+                                        </td>
+                                        <td class="px-lg py-md font-body-md font-semibold">3243</td>
+                                        <td class="px-lg py-md font-body-sm">N880GL</td>
+                                        <td class="px-lg py-md font-body-sm">2</td>
+                                        <td class="px-lg py-md">
+                                            <div class="relative w-8 h-8 flex items-center justify-center"><svg
+                                                    class="w-full h-full -rotate-90">
+                                                    <circle cx="16" cy="16" r="14" stroke="currentColor"
+                                                        stroke-width="3" fill="transparent"
+                                                        class="text-surface-container-highest"></circle>
+                                                    <circle cx="16" cy="16" r="14" stroke="currentColor"
+                                                        stroke-width="3" fill="transparent" stroke-dasharray="88"
+                                                        stroke-dashoffset="75" class="text-blue-600"></circle>
+                                                </svg><span class="absolute text-[8px] font-bold">15%</span></div>
+                                        </td>
+                                        <td class="px-lg py-md"><span
+                                                class="px-sm py-1 bg-amber-100 text-amber-700 border-amber-200 text-[10px] font-bold rounded-full border">PENDING</span>
+                                        </td>
+                                        <td class="px-lg py-md"><span
+                                                class="text-on-surface-variant font-label-md text-[10px] italic">Pending
+                                                Review</span></td>
+                                        <td class="px-lg py-md text-right"><button
+                                                class="text-primary font-label-md hover:underline"
+                                                onclick="openManifestEditor('T-4640', 'S9029')">View Manifest</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Create New Trip Modal (Unchanged) -->
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-md transition-all duration-300 opacity-0 pointer-events-none"
+        id="newTripModal">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('newTripModal')"></div>
+        <div class="bg-surface-container-lowest w-full max-w-[640px] rounded-xl shadow-2xl z-10 overflow-hidden transform transition-all duration-300 scale-95"
+            id="newTripModalContent">
+            <div
+                class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+                <div>
+                    <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Create New Trip</h3>
+                    <p class="text-[11px] text-on-surface-variant font-medium uppercase tracking-wider">Flight
+                        Operations Dashboard</p>
+                </div>
+                <button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"
+                    onclick="closeModal('newTripModal')">
+                    <span class="material-symbols-outlined text-on-surface-variant">close</span>
+                </button>
+            </div>
+            <form class="p-lg space-y-lg max-h-[716px] overflow-y-auto custom-scrollbar" id="newTripForm">
+                <div class="grid grid-cols-3 gap-md items-end">
+                    <div class="col-span-2">
+                        <label class="block font-body-sm text-body-sm font-bold text-on-surface-variant mb-xs">Trip
+                            Name</label>
+                        <input
+                            class="w-full bg-background border border-outline px-md py-sm rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none"
+                            id="tripNameInput" placeholder="e.g. Executive European Tour" required="" type="text">
+                    </div>
+                    <div>
+                        <label
+                            class="block font-body-sm text-body-sm font-bold text-on-surface-variant mb-xs">Segments</label>
+                        <div class="flex items-center bg-background border border-outline rounded-lg overflow-hidden">
+                            <button class="px-md py-sm hover:bg-surface-container-high transition-colors"
+                                onclick="decrementSegments()" type="button"><span
+                                    class="material-symbols-outlined text-sm">remove</span></button>
+                            <input class="w-full text-center bg-transparent border-0 focus:ring-0 font-bold"
+                                id="segmentCounter" max="5" min="1" readonly="" type="number" value="1">
+                            <button class="px-md py-sm hover:bg-surface-container-high transition-colors"
+                                onclick="incrementSegments()" type="button"><span
+                                    class="material-symbols-outlined text-sm">add</span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-lg" id="segmentsList">
+                    <div
+                        class="segment-entry p-md bg-surface-container-low rounded-xl border border-outline-variant relative animate-in fade-in slide-in-from-bottom-2 duration-300">
+                        <div
+                            class="absolute -left-2 top-4 bg-primary text-on-primary text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center shadow-md">
+                            1</div>
+                        <h4 class="font-label-md text-label-md text-primary mb-md ml-4 uppercase tracking-widest">
+                            Segment 1 Details</h4>
+                        <div class="grid grid-cols-2 gap-md ml-4">
+                            <div class="space-y-sm">
+                                <div>
+                                    <label
+                                        class="block font-label-md text-label-md text-on-surface-variant mb-xs">Departure
+                                        (ICAO)</label>
+                                    <input
+                                        class="segment-departure w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg font-data-mono text-sm uppercase"
+                                        placeholder="e.g. KTEB" required="" type="text">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block font-label-md text-label-md text-on-surface-variant mb-xs">Flight
+                                        Number</label>
+                                    <input
+                                        class="segment-flight-no w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg text-sm"
+                                        placeholder="e.g. AM101" required="" type="text">
+                                </div>
+                            </div>
+                            <div class="space-y-sm">
+                                <div>
+                                    <label
+                                        class="block font-label-md text-label-md text-on-surface-variant mb-xs">Arrival
+                                        (ICAO)</label>
+                                    <input
+                                        class="segment-arrival w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg font-data-mono text-sm uppercase"
+                                        placeholder="e.g. EGLL" required="" type="text">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block font-label-md text-label-md text-on-surface-variant mb-xs">Date</label>
+                                    <input
+                                        class="segment-date w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg text-sm"
+                                        required="" type="date">
+                                </div>
+                            </div>
+                            <div class="col-span-2">
+                                <label
+                                    class="block font-label-md text-label-md text-on-surface-variant mb-xs">Aircraft</label>
+                                <select
+                                    class="segment-aircraft w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg text-sm appearance-none"
+                                    required="">
+                                    <option value="">Select Aircraft...</option>
+                                    <option value="N880GL|Bombardier Global 6000|14">N880GL - Bombardier Global 6000 (14
+                                        Seats)</option>
+                                    <option value="N350CH|Bombardier Challenger 350|9">N350CH - Bombardier Challenger
+                                        350 (9 Seats)</option>
+                                    <option value="N450GA|Gulfstream G450|12">N450GA - Gulfstream G450 (12 Seats)
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div
+                class="px-lg py-md border-t border-outline-variant flex justify-end gap-md bg-surface-container-low sticky bottom-0">
+                <button
+                    class="px-lg py-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors"
+                    onclick="closeModal('newTripModal')">Cancel</button>
+                <button
+                    class="px-xl py-md font-label-md text-label-md bg-primary text-on-primary rounded-lg shadow-sm hover:opacity-90 active:scale-95 transition-all"
+                    onclick="handleGenerateTrip()" type="button">Generate Manifests</button>
+            </div>
+        </div>
+    </div>
+    <!-- Manifest Editor Modal (Collaborative Update) -->
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-lg transition-all duration-300 opacity-0 pointer-events-none"
+        id="manifestEditorModal">
+        <div class="modal-overlay absolute inset-0 bg-surface-variant/30 backdrop-blur-sm"
+            onclick="closeModal('manifestEditorModal')"></div>
+        <div class="bg-surface-container-lowest w-full max-w-[1400px] h-[90vh] rounded-xl shadow-2xl z-10 overflow-hidden flex flex-col relative transform transition-all duration-300 scale-95"
+            id="manifestEditorModalContent">
+            <!-- Collaborative Presence & Header -->
+            <div
+                class="p-lg border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+                <div class="flex items-center gap-lg">
+                    <div
+                        class="w-16 h-16 bg-surface-container rounded-lg overflow-hidden border border-outline-variant">
+                        <img alt="Aircraft" class="w-full h-full object-cover" id="editorAircraftImage"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1XuVtUAYR-4fnAcMrXTnK_-hVeHnL2rlPJCHdFXAh0zcP_F8jv-dlaCG_yY1zYrTRhnGubZsHGd_Jykxc7knEm5keK6hXMip-okrCHqgh9PHy98HtT6THTBhEV2aOY2m4WzdpU5d9jn1ovq-CyYjGSmHAM27pA9s-ZXiRUQ3X3704TVXDgAY87_GXm48bHjiyKTX2-BfAXdSL-ZhqXUT82faaeEIoktPDCNh-O4X3ndO9T9-EoiD-Qze_lPjEprxKEb90UUDwBxI3">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-sm mb-xs">
+                            <span class="font-headline-md text-headline-md font-bold text-primary"
+                                id="editorTripId">T-8800</span>
+                            <span
+                                class="px-sm py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">Active</span>
+                        </div>
+                        <div class="flex items-center gap-md text-on-surface-variant">
+                            <div class="flex items-center gap-xs">
+                                <span class="font-bold text-on-surface" id="editorDeparture">KTEB</span>
+                                <span class="text-xs">08:00 AM</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            <div class="flex items-center gap-xs">
+                                <span class="font-bold text-on-surface" id="editorArrival">EGLL</span>
+                                <span class="text-xs">08:30 PM</span>
+                            </div>
+                            <div class="h-4 w-[1px] bg-outline-variant mx-sm"></div>
+                            <span class="text-body-sm" id="editorAircraftInfo">Bombardier Global 6000 • N880GL • 14
+                                Seats</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-xl">
+                    <!-- Presence Indicators -->
+                    <div class="flex -space-x-2">
+                        <div class="relative group">
+                            <img alt="Crew Ops"
+                                class="w-8 h-8 rounded-full border-2 border-surface-container-low ring-2 ring-emerald-400"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFvH2p-iFv8KjZ4G8pQ1u5Z8Z4R8v8-F8-F8-F8-F8-F8-F8-F8-F8-F8-F8-F8-F8-F8-F8-F8-F8">
+                            <div
+                                class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-inverse-surface text-inverse-on-surface text-[10px] rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                                Crew Ops (Editing)</div>
+                        </div>
+                        <div class="relative group">
+                            <img alt="Equipment Mgr"
+                                class="w-8 h-8 rounded-full border-2 border-surface-container-low ring-2 ring-blue-400"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v-8v">
+                            <div
+                                class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-inverse-surface text-inverse-on-surface text-[10px] rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                                Equipment Mgr (Viewing)</div>
+                        </div>
+                        <div
+                            class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-surface-container-high flex items-center justify-center text-[10px] font-bold">
+                            +2</div>
+                    </div>
+                    <div class="flex items-center gap-sm">
+                        <button
+                            class="p-xs hover:bg-surface-container-high rounded-full transition-colors text-on-surface-variant"
+                            onclick="toggleSidebar('activitySidebar')">
+                            <span class="material-symbols-outlined">history</span>
+                        </button>
+                        <button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"
+                            onclick="closeModal('manifestEditorModal')">
+                            <span class="material-symbols-outlined text-on-surface-variant">close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Tabbed Interface -->
+            <div class="flex border-b border-outline-variant px-lg bg-surface-container-lowest">
+                <button
+                    class="px-lg py-md font-label-md text-label-md active-tab border-b-2 border-primary text-primary"
+                    onclick="switchTab('rosterTab', this)">ROSTER / PASSENGERS</button>
+                <button
+                    class="px-lg py-md hover:text-primary font-label-md text-label-md transition-colors text-on-surface-variant"
+                    onclick="switchTab('equipmentTab', this)">EQUIPMENT &amp; CARGO</button>
+            </div>
+            <div class="flex-1 flex overflow-hidden">
+                <!-- Main Modal Content -->
+                <div class="flex-1 flex flex-col overflow-hidden relative">
+                    <!-- Roster Tab Content -->
+                    <div class="tab-content h-full active" id="rosterTab">
+                        <div
+                            class="w-80 border-r border-outline-variant bg-surface-container-low/30 p-lg flex flex-col gap-lg">
+                            <div>
+                                <label class="block font-label-md text-label-md text-on-surface-variant mb-sm">Available
+                                    Rosters</label>
+                                <select
+                                    class="w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg text-sm">
+                                    <option>Florida Gators Football</option>
+                                    <option>Support Staff</option>
+                                    <option>Executive Team</option>
+                                </select>
+                            </div>
+                            <div class="flex-1 overflow-y-auto space-y-sm custom-scrollbar" id="availableRoster"></div>
+                            <button
+                                class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-all"
+                                onclick="addSelectedToManifest()">
+                                Add Selected to Manifest
+                            </button>
+                        </div>
+                        <div class="flex-1 p-lg flex flex-col gap-lg overflow-y-auto custom-scrollbar">
+                            <div class="flex justify-between items-center">
+                                <div class="relative w-96">
+                                    <span
+                                        class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                                    <input
+                                        class="w-full pl-xl pr-md py-sm bg-surface-container-lowest border border-outline rounded-lg text-sm focus:ring-2 focus:ring-primary"
+                                        placeholder="Search manifest..." type="text">
+                                </div>
+                                <div class="flex items-center gap-md">
+                                    <div class="text-right">
+                                        <div class="text-[10px] text-on-surface-variant font-bold uppercase">Progress
+                                        </div>
+                                        <div class="flex items-center gap-sm">
+                                            <div
+                                                class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                                                <div class="h-full bg-primary transition-all duration-500"
+                                                    id="manifestProgressBar" style="width: 85.7143%;"></div>
+                                            </div>
+                                            <span class="font-label-md text-label-md text-on-surface"
+                                                id="manifestPaxCount">12 / 14</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="addNewPassengerPrompt()"
+                                        class="flex items-center gap-sm text-primary font-label-md text-label-md hover:bg-primary/5 px-md py-sm rounded-lg transition-colors">
+                                        <span class="material-symbols-outlined">person_add</span>
+                                        Add Passenger
+                                    </button>
+                                </div>
+                            </div>
+                            <div
+                                class="flex-1 border border-outline-variant rounded-xl overflow-hidden flex flex-col bg-surface-container-lowest">
+                                <table class="w-full text-left border-collapse" id="manifestTable">
+                                    <thead class="bg-surface-container-low">
+                                        <tr>
+                                            <th
+                                                class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                                Name</th>
+                                            <th
+                                                class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                                Role</th>
+                                            <th
+                                                class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+                                                Status</th>
+                                            <th
+                                                class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">
+                                                Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="manifestList">
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">Anthony Richardson</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Player</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(1)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">Billy Napier</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Coach</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(2)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">Graham Mertz</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Player</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(3)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">DJ Lagway</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Player</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(4)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">Montrell Johnson</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Player</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(5)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">Trey Wilson</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Player</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(6)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">Anthony Richardson</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Player</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(1)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">Billy Napier</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Coach</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(2)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">Graham Mertz</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Player</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(3)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">DJ Lagway</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Player</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(4)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">Montrell Johnson</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Player</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(5)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                                            <td class="px-lg py-md font-medium">Trey Wilson</td>
+                                            <td class="px-lg py-md text-on-surface-variant text-sm">Player</td>
+                                            <td class="px-lg py-md">
+                                                <span
+                                                    class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                                            </td>
+                                            <td class="px-lg py-md text-right">
+                                                <button
+                                                    class="text-on-surface-variant hover:text-error transition-colors"
+                                                    onclick="removeFromManifest(6)"><span
+                                                        class="material-symbols-outlined">delete</span></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Equipment & Cargo Tab Content -->
+                    <div class="tab-content h-full p-lg flex-col gap-lg overflow-y-auto custom-scrollbar"
+                        id="equipmentTab">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Load Manifest</h4>
+                            <div class="flex items-center gap-md">
+                                <div class="px-md py-sm bg-surface-container-high rounded-lg flex items-center gap-md">
+                                    <div class="text-right">
+                                        <p class="text-[10px] text-on-surface-variant font-bold uppercase">Total Load
+                                        </p>
+                                        <p class="font-data-mono text-primary font-bold">1,850 lbs</p>
+                                    </div>
+                                    <div class="h-8 w-[1px] bg-outline-variant"></div>
+                                    <div class="text-right">
+                                        <p class="text-[10px] text-on-surface-variant font-bold uppercase">Capacity</p>
+                                        <p class="font-data-mono text-on-surface">3,200 lbs</p>
+                                    </div>
+                                </div>
+                                <button
+                                    onclick="addNewCargoItemPrompt()"
+                                    class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md flex items-center gap-sm">
+                                    <span class="material-symbols-outlined">add_box</span>
+                                    Add Item
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Pending Change Section -->
+                        <div class="space-y-sm" id="awaitingApprovalSection">
+                            <h5 class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Awaiting Approval</h5>
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-lg flex items-center justify-between shadow-sm animate-pulse-once">
+                                <div class="flex items-center gap-lg">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+                                        <span class="material-symbols-outlined">medical_services</span>
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-sm">
+                                            <span class="font-headline-sm text-headline-sm font-bold text-on-surface">Team Medical Kits</span>
+                                            <span class="px-sm py-0.5 bg-blue-600 text-white text-[10px] font-bold rounded-full">REVIEW REQUIRED</span>
+                                        </div>
+                                        <div class="flex items-center gap-md mt-1">
+                                            <span class="text-body-md text-on-surface-variant">Qty: 8 Units • <strong>450 lbs</strong></span>
+                                            <span class="flex items-center gap-xs text-[11px] text-blue-700 bg-blue-100 px-2 py-0.5 rounded">
+                                                <span class="material-symbols-outlined text-xs">person</span>
+                                                Added by Equipment Manager
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-md">
+                                    <button onclick="rejectMedicalKits()" class="px-lg py-sm bg-white border border-blue-200 text-on-surface-variant hover:bg-red-50 hover:text-error hover:border-error transition-all rounded-lg font-label-md text-label-md flex items-center gap-sm">
+                                        <span class="material-symbols-outlined text-sm">close</span>
+                                        Reject
+                                    </button>
+                                    <button onclick="approveMedicalKits()" class="px-lg py-sm bg-blue-600 text-white shadow-md hover:shadow-lg hover:bg-blue-700 transition-all rounded-lg font-label-md text-label-md flex items-center gap-sm">
+                                        <span class="material-symbols-outlined text-sm">check</span>
+                                        Approve Load
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Standard Items -->
+                        <div class="space-y-sm">
+                            <h5 class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Approved
+                                Load</h5>
+                            <div id="modalCargoList"
+                                class="border border-outline-variant rounded-xl divide-y divide-outline-variant bg-surface-container-lowest">
+                            </div>
+                        </div>
+                        <!-- Weight Distribution Viz -->
+                        <div class="mt-lg p-lg bg-surface-container-low rounded-xl border border-outline-variant">
+                            <div class="flex justify-between items-center mb-md">
+                                <h5 class="font-label-md text-label-md text-on-surface-variant font-bold uppercase">
+                                    Weight Distribution Visualizer</h5>
+                                <div class="flex items-center gap-xs">
+                                    <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+                                    <span class="text-[10px] font-bold text-on-surface-variant">PENDING</span>
+                                    <span class="w-3 h-3 rounded-full bg-primary ml-md"></span>
+                                    <span class="text-[10px] font-bold text-on-surface-variant">APPROVED</span>
+                                </div>
+                            </div>
+                            <div
+                                class="h-16 w-full bg-surface-container-highest rounded-lg overflow-hidden flex relative">
+                                <div class="h-full bg-primary flex items-center justify-center text-on-primary text-[10px] font-bold border-r border-surface-container-lowest"
+                                    style="width: 44%">44% Approved</div>
+                                <div class="h-full bg-blue-600 flex items-center justify-center text-white text-[10px] font-bold border-r border-surface-container-lowest"
+                                    style="width: 14%">14% Pending</div>
+                                <div class="h-full flex items-center justify-center text-on-surface-variant text-[10px] font-bold"
+                                    style="width: 42%">42% Remaining</div>
+                            </div>
+                            <p class="mt-md text-[11px] text-on-surface-variant italic">Center of Gravity within limits
+                                based on current pending manifest.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Activity Log Sidebar (Collapsible) -->
+                <div class="overflow-hidden bg-surface-container-low border-l border-outline-variant transition-all duration-300 w-0"
+                    id="activitySidebar">
+                    <div class="w-80 h-full flex flex-col">
+                        <div class="p-lg border-b border-outline-variant flex justify-between items-center">
+                            <h4 class="font-label-md text-label-md font-bold uppercase tracking-wider">Activity Log</h4>
+                            <button class="p-xs hover:bg-surface-container-high rounded-full"
+                                onclick="toggleSidebar('activitySidebar')">
+                                <span class="material-symbols-outlined text-sm">close</span>
+                            </button>
+                        </div>
+                        <div class="flex-1 overflow-y-auto p-lg space-y-lg custom-scrollbar">
+                            <div class="relative pl-lg border-l-2 border-blue-400">
+                                <div
+                                    class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-400 border-2 border-surface-container-low">
+                                </div>
+                                <p class="text-body-sm text-on-surface font-bold">Equipment Manager added Team Medical
+                                    Kits</p>
+                                <p class="text-[10px] text-on-surface-variant">2 minutes ago</p>
+                            </div>
+                            <div class="relative pl-lg border-l-2 border-emerald-400">
+                                <div
+                                    class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-emerald-400 border-2 border-surface-container-low">
+                                </div>
+                                <p class="text-body-sm text-on-surface">Crew Ops updated Passenger Manifest</p>
+                                <p class="text-[10px] text-on-surface-variant">15 minutes ago</p>
+                            </div>
+                            <div class="relative pl-lg border-l-2 border-outline-variant">
+                                <div
+                                    class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-outline-variant border-2 border-surface-container-low">
+                                </div>
+                                <p class="text-body-sm text-on-surface-variant italic">Trip created by Alex Rivera</p>
+                                <p class="text-[10px] text-on-surface-variant">1 hour ago</p>
+                            </div>
+                        </div>
+                        <div class="p-md bg-surface-container-high/30">
+                            <div class="flex gap-sm">
+                                <input
+                                    class="flex-1 bg-surface-container-lowest border border-outline rounded-lg px-md py-sm text-xs"
+                                    placeholder="Add a comment..." type="text">
+                                <button class="p-sm bg-primary text-on-primary rounded-lg">
+                                    <span class="material-symbols-outlined text-sm">send</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Footer -->
+            <div class="p-lg border-t border-outline-variant bg-surface-container-low flex justify-end gap-md">
+                <button
+                    class="px-lg py-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors"
+                    onclick="closeModal('manifestEditorModal')">Cancel &amp; Discard</button>
+                <button
+                    class="border border-outline text-on-surface px-lg py-md rounded-lg font-label-md text-label-md flex items-center gap-sm hover:bg-surface-container-high transition-all active:scale-95"
+                    onclick="openManifestPreview()">
+                    <span class="material-symbols-outlined">visibility</span>
+                    Preview
+                </button>
+                <button
+                    class="bg-primary text-on-primary px-lg py-md rounded-lg font-label-md text-label-md flex items-center gap-sm shadow-sm hover:shadow-md transition-all active:scale-95"
+                    onclick="showToast('Manifest sent to crew and ground staff.')">
+                    <span class="material-symbols-outlined">send</span>
+                    Send
+                </button><button
+                    class="px-xl py-md font-label-md text-label-md bg-primary text-on-primary rounded-lg shadow-sm hover:opacity-90 active:scale-95 transition-all"
+                    onclick="saveManifest()">Save Manifest</button>
+            </div>
+
+    <!-- Add Passenger Modal -->
+    <div class="fixed inset-0 z-50 hidden items-center justify-center p-md" id="addPassengerModal">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeModal('addPassengerModal')"></div>
+        <div class="relative bg-surface-container-lowest border border-outline-variant rounded-xl shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in duration-200 z-10">
+            <div class="p-md px-lg border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-secondary">person_add</span>
+                    <h3 class="font-label-md text-label-md font-bold text-primary uppercase tracking-wider">Add Passenger to Manifest</h3>
+                </div>
+                <button class="text-on-surface-variant hover:text-error transition-colors" onclick="closeModal('addPassengerModal')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="addPassengerForm" class="p-lg space-y-md" onsubmit="saveNewPassenger(event)">
+                <div class="space-y-xs">
+                    <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Full Name</label>
+                    <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-medium outline-none" id="paxNameInput" type="text" placeholder="e.g. Elena Rostova" required>
+                </div>
+                <div class="grid grid-cols-2 gap-md">
+                    <div class="space-y-xs">
+                        <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Role / Type</label>
+                        <select class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm py-2.5 outline-none" id="paxRoleSelect">
+                            <option value="Player">Player</option>
+                            <option value="Staff">Staff</option>
+                            <option value="Media">Media</option>
+                            <option value="Guest">Guest</option>
+                        </select>
+                    </div>
+                    <div class="space-y-xs">
+                        <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Nationality</label>
+                        <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm outline-none" id="paxNationalityInput" type="text" placeholder="United States" value="United States">
+                    </div>
+                </div>
+                <div class="space-y-xs">
+                    <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Passport Number</label>
+                    <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-mono outline-none" id="paxPassportInput" type="text" placeholder="US12345678">
+                </div>
+                <div class="grid grid-cols-2 gap-md">
+                    <div class="space-y-xs">
+                        <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Date of Birth</label>
+                        <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm outline-none" id="paxDobInput" type="date" value="1995-01-01">
+                    </div>
+                    <div class="space-y-xs">
+                        <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Passport Expiry</label>
+                        <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm outline-none" id="paxExpiryInput" type="date" value="2030-01-01">
+                    </div>
+                </div>
+                <div class="p-lg -mx-lg -mb-lg bg-surface-container-low/50 flex justify-end gap-md">
+                    <button type="button" class="px-lg py-2.5 bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest transition-all rounded-lg text-on-surface font-bold text-[12px] uppercase tracking-wider" onclick="closeModal('addPassengerModal')">Cancel</button>
+                    <button type="submit" class="px-lg py-2.5 bg-secondary text-white hover:bg-secondary/90 transition-all rounded-lg font-black text-[12px] uppercase tracking-wider shadow-lg">Add Passenger</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Cargo Modal -->
+    <div class="fixed inset-0 z-50 hidden items-center justify-center p-md" id="addCargoModal">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeModal('addCargoModal')"></div>
+        <div class="relative bg-surface-container-lowest border border-outline-variant rounded-xl shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in duration-200 z-10">
+            <div class="p-md px-lg border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-secondary">add_box</span>
+                    <h3 class="font-label-md text-label-md font-bold text-primary uppercase tracking-wider">Add Cargo / Baggage Item</h3>
+                </div>
+                <button class="text-on-surface-variant hover:text-error transition-colors" onclick="closeModal('addCargoModal')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="addCargoForm" class="p-lg space-y-md" onsubmit="saveNewCargoItem(event)">
+                <div class="space-y-xs">
+                    <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Item Description</label>
+                    <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-medium outline-none" id="cargoNameInput" type="text" placeholder="e.g. Training Equipment" required>
+                </div>
+                <div class="grid grid-cols-2 gap-md">
+                    <div class="space-y-xs">
+                        <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Total Weight (lbs)</label>
+                        <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-mono-tech outline-none" id="cargoWeightInput" type="number" placeholder="150" required>
+                    </div>
+                    <div class="space-y-xs">
+                        <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Quantity</label>
+                        <input class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-mono-tech outline-none" id="cargoQtyInput" type="number" value="1" min="1" required>
+                    </div>
+                </div>
+                <div class="space-y-xs">
+                    <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Hold Compartment</label>
+                    <select class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm py-2.5 outline-none" id="cargoHoldSelect">
+                        <option value="FWD">Forward Hold (FWD)</option>
+                        <option value="MID">Middle Hold (MID)</option>
+                        <option value="AFT">Rear Hold (AFT)</option>
+                    </select>
+                </div>
+                <div class="p-lg -mx-lg -mb-lg bg-surface-container-low/50 flex justify-end gap-md">
+                    <button type="button" class="px-lg py-2.5 bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest transition-all rounded-lg text-on-surface font-bold text-[12px] uppercase tracking-wider" onclick="closeModal('addCargoModal')">Cancel</button>
+                    <button type="submit" class="px-lg py-2.5 bg-secondary text-white hover:bg-secondary/90 transition-all rounded-lg font-black text-[12px] uppercase tracking-wider shadow-lg">Add Cargo Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Manifest Print Preview Modal -->
+    <div class="fixed inset-0 z-50 hidden items-center justify-center p-md overflow-y-auto" id="manifestPreviewModal">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeModal('manifestPreviewModal')"></div>
+        <div class="relative bg-surface-container-lowest border border-outline-variant rounded-xl shadow-2xl max-w-4xl w-full my-8 z-10 overflow-hidden flex flex-col transform transition-all duration-300">
+            <div class="p-md px-lg border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-secondary">visibility</span>
+                    <h3 class="font-label-md text-label-md font-bold text-primary uppercase tracking-wider">Flight Manifest Preview</h3>
+                </div>
+                <button class="text-on-surface-variant hover:text-error transition-colors" onclick="closeModal('manifestPreviewModal')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-lg overflow-y-auto max-h-[70vh] space-y-lg bg-white text-slate-900" id="printableManifestContent">
+                <!-- Print Header -->
+                <div class="flex justify-between items-start border-b-2 border-slate-900 pb-md">
+                    <div>
+                        <h2 class="text-2xl font-black tracking-tight text-slate-950 uppercase">H&K Charter Fleet</h2>
+                        <p class="text-xs font-mono font-bold text-slate-500">OFFICIAL PASSENGER & CARGO MANIFEST</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-mono font-black" id="prevTripId">T-8800</p>
+                        <p class="text-xs text-slate-500 font-medium" id="prevDate">Date: 2026-06-15</p>
+                    </div>
+                </div>
+                <!-- Details Grid -->
+                <div class="grid grid-cols-3 gap-md bg-slate-50 p-md rounded border border-slate-200 text-xs">
+                    <div>
+                        <p class="font-bold text-slate-400 uppercase">FLIGHT ROUTE</p>
+                        <p class="text-sm font-black text-slate-800" id="prevRoute">KTEB ➔ EGLL</p>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-400 uppercase">AIRCRAFT / TAIL</p>
+                        <p class="text-sm font-black text-slate-800"><span id="prevAircraft">Bombardier Global 6000</span> (<span id="prevTail">N880GL</span>)</p>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-400 uppercase">FLIGHT NO.</p>
+                        <p class="text-sm font-black text-slate-800" id="prevFlightNo">AM402</p>
+                    </div>
+                </div>
+                <!-- Roster Table -->
+                <div class="space-y-xs">
+                    <h4 class="text-xs font-black uppercase text-slate-800 tracking-wider">Verified Passenger Manifest</h4>
+                    <div class="border border-slate-300 rounded overflow-hidden">
+                        <table class="w-full text-left text-xs border-collapse">
+                           <thead class="bg-slate-100 border-b border-slate-300 text-slate-700 uppercase font-bold">
+                               <tr>
+                                   <th class="px-md py-sm">No.</th>
+                                   <th class="px-md py-sm">Full Name</th>
+                                   <th class="px-md py-sm">Role / Type</th>
+                                   <th class="px-md py-sm">Passport No</th>
+                                   <th class="px-md py-sm">Nationality</th>
+                               </tr>
+                           </thead>
+                           <tbody id="previewPaxTableBody" class="divide-y divide-slate-200">
+                               <!-- Dynamic manifest preview rows -->
+                           </tbody>
+                       </table>
+                    </div>
+                </div>
+                <!-- Cargo Table -->
+                <div class="space-y-xs mt-md">
+                    <h4 class="text-xs font-black uppercase text-slate-800 tracking-wider">Verified Cargo & Baggage Manifest</h4>
+                    <div class="border border-slate-300 rounded overflow-hidden">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead class="bg-slate-100 border-b border-slate-300 text-slate-700 uppercase font-bold">
+                                <tr>
+                                    <th class="px-md py-sm">No.</th>
+                                    <th class="px-md py-sm">Description</th>
+                                    <th class="px-md py-sm">Qty</th>
+                                    <th class="px-md py-sm">Weight</th>
+                                    <th class="px-md py-sm">Hold</th>
+                                </tr>
+                            </thead>
+                            <tbody id="previewCargoTableBody" class="divide-y divide-slate-200">
+                                <!-- Dynamic cargo preview rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center text-[10px] text-slate-500 font-mono border-t border-slate-200 pt-md">
+                    <span>VERIFICATION CODE: HK-9827-ASTROS</span>
+                    <span>GEN STATUS: STABLE & CLEARED FOR DISPATCH</span>
+                </div>
+            </div>
+            <div class="p-md px-lg border-t border-outline-variant bg-surface-container-low flex justify-end gap-md">
+                <button type="button" class="px-lg py-2.5 bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest transition-all rounded-lg text-on-surface font-bold text-[12px] uppercase tracking-wider" onclick="closeModal('manifestPreviewModal')">Close Preview</button>
+                <button type="button" class="px-lg py-2.5 bg-secondary text-white hover:bg-secondary/90 transition-all rounded-lg font-black text-[12px] uppercase tracking-wider shadow-lg flex items-center gap-xs" onclick="window.print()">
+                    <span class="material-symbols-outlined text-sm">print</span>Print Manifest
+                </button>
+            </div>
+        </div>
+    </div>
+        <script>
+        // --- State Management ---
+        const DEFAULT_ROSTER = [
+            { id: 'emp-1', name: 'Alexander Wright', role: 'Chief Executive Officer', status: 'CLEARED' },
+            { id: 'emp-2', name: 'Elena Rostova', role: 'VP of Global Expansion', status: 'CLEARED' },
+            { id: 'emp-3', name: 'Marcus Vance', role: 'Chief Technology Officer', status: 'CLEARED' },
+            { id: 'emp-4', name: 'Sarah Jenkins', role: 'Global Travel Director', status: 'CLEARED' }
+        ];
+
+        const DEFAULT_TRIPS = [
+            {
+                id: 'T-8800',
+                name: 'Executive European Tour',
+                type: 'Executive',
+                segments: [
+                    { id: 'S1', departure: 'KTEB', arrival: 'EGLL', flightNo: 'AM402', aircraft: 'N880GL', aircraftFull: 'Bombardier Global 6000', pax: 12, maxPax: 14, status: 'CLEARED' },
+                    { id: 'S2', departure: 'EGLL', arrival: 'LFMN', flightNo: 'AM403', aircraft: 'N880GL', aircraftFull: 'Bombardier Global 6000', pax: 10, maxPax: 14, status: 'PENDING' }
+                ],
+                dates: 'Jul 24 - Jul 28'
+            },
+            {
+                id: 'T-4640',
+                name: 'Gerwefe Support',
+                type: 'New Trip',
+                segments: [
+                    { id: 'S9029', departure: 'DFGFW', arrival: 'RWEFWR', flightNo: '3243', aircraft: 'N880GL', aircraftFull: 'Bombardier Global 6000', pax: 2, maxPax: 14, status: 'PENDING' }
+                ],
+                dates: '2026-06-17'
+            }
+        ];
+
+        let trips = [];
+        let roster = [];
+        let activeSegment = null;
+        let tempManifest = [];
+        let currentTripFilter = 'active';
+
+        function loadData() {
+            // Load roster from aerolink_contacts
+            const contacts = JSON.parse(localStorage.getItem('aerolink_contacts'));
+            if (contacts) {
+                roster = contacts.map(c => {
+                    return {
+                        id: c.id,
+                        name: c.name,
+                        role: c.type || c.role || c.title || 'Player',
+                        passport: c.passport,
+                        dob: c.dob,
+                        expiry: c.expiry,
+                        nationality: c.nationality,
+                        status: 'CLEARED'
+                    };
+                });
+            } else {
+                roster = DEFAULT_ROSTER;
+            }
+
+            // Load custom trips from aerolink_trips
+            let customTrips = JSON.parse(localStorage.getItem('aerolink_trips'));
+            if (!customTrips) {
+                customTrips = DEFAULT_TRIPS;
+                localStorage.setItem('aerolink_trips', JSON.stringify(customTrips));
+            }
+
+            // Load flights from aerolink_flights and map as segments under Astros Team Tour
+            const flights = JSON.parse(localStorage.getItem('aerolink_flights')) || [];
+            const astrosSegments = flights.map(f => {
+                return {
+                    id: f.id,
+                    departure: f.from,
+                    arrival: f.to,
+                    flightNo: f.id,
+                    aircraft: f.aircraft,
+                    aircraftFull: f.aircraft === 'B737-800' ? 'Boeing 737-800' : f.aircraft,
+                    pax: f.manifest ? f.manifest.length : 0,
+                    maxPax: f.capacity || 180,
+                    status: f.status === 'IN FLIGHT' ? 'CLEARED' : (f.status === 'SCHEDULED' ? 'PENDING' : 'CLEARED'),
+                    manifest: f.manifest || []
+                };
+            });
+
+            // Put T-ASTROS first
+            trips = [
+                {
+                    id: 'T-ASTROS',
+                    name: 'Astros Team Tour',
+                    type: 'Executive',
+                    segments: astrosSegments,
+                    dates: 'Jun 15 - Jun 18'
+                },
+                ...customTrips
+            ];
+        }
+
+        // --- Modal Logic ---
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            const content = document.getElementById(id + 'Content');
+            if (content) {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }
+
+            if (id === 'newTripModal') {
+                document.getElementById('segmentCounter').value = 1;
+                updateSegments();
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            const content = document.getElementById(id + 'Content');
+            if (content) {
+                content.classList.remove('scale-100');
+                content.classList.add('scale-95');
+            }
+        }
+
+        function switchTab(tabId, el) {
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+
+            el.parentElement.querySelectorAll('button').forEach(btn => {
+                btn.classList.remove('border-b-2', 'border-primary', 'text-primary');
+                btn.classList.add('text-on-surface-variant');
+            });
+
+            el.classList.add('border-b-2', 'border-primary', 'text-primary');
+            el.classList.remove('text-on-surface-variant');
+        }
+
+        // --- Segment Management & Trip Generation ---
+        function incrementSegments() {
+            const counter = document.getElementById('segmentCounter');
+            let val = parseInt(counter.value) || 1;
+            if (val < 5) {
+                counter.value = val + 1;
+                updateSegments();
+            }
+        }
+
+        function decrementSegments() {
+            const counter = document.getElementById('segmentCounter');
+            let val = parseInt(counter.value) || 1;
+            if (val > 1) {
+                counter.value = val - 1;
+                updateSegments();
+            }
+        }
+
+        function updateSegments() {
+            const counter = document.getElementById('segmentCounter');
+            const numSegments = parseInt(counter.value) || 1;
+            const listContainer = document.getElementById('segmentsList');
+            if (!listContainer) return;
+            
+            // Save existing inputs so we don't clear them out as the user changes segment count
+            const savedData = [];
+            const entries = listContainer.querySelectorAll('.segment-entry');
+            entries.forEach(entry => {
+                const depEl = entry.querySelector('.segment-departure');
+                const arrEl = entry.querySelector('.segment-arrival');
+                const flightEl = entry.querySelector('.segment-flight-no');
+                const dateEl = entry.querySelector('.segment-date');
+                const aircraftEl = entry.querySelector('.segment-aircraft');
+                savedData.push({
+                    dep: depEl ? depEl.value : '',
+                    arr: arrEl ? arrEl.value : '',
+                    flight: flightEl ? flightEl.value : '',
+                    date: dateEl ? dateEl.value : '',
+                    aircraft: aircraftEl ? aircraftEl.value : ''
+                });
+            });
+
+            listContainer.innerHTML = '';
+            for (let i = 1; i <= numSegments; i++) {
+                const prev = savedData[i - 1] || { dep: '', arr: '', flight: '', date: '', aircraft: '' };
+                const segmentHtml = `
+                    <div class="segment-entry p-md bg-surface-container-low rounded-xl border border-outline-variant relative animate-in fade-in slide-in-from-bottom-2 duration-300 mt-md">
+                        <div class="absolute -left-2 top-4 bg-primary text-on-primary text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center shadow-md">${i}</div>
+                        <h4 class="font-label-md text-label-md text-primary mb-md ml-4 uppercase tracking-widest">Segment ${i} Details</h4>
+                        <div class="grid grid-cols-2 gap-md ml-4">
+                            <div class="space-y-sm">
+                                <div>
+                                    <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Departure (ICAO)</label>
+                                    <input class="segment-departure w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg font-data-mono text-sm uppercase" placeholder="e.g. KTEB" required type="text" value="${prev.dep}">
+                                </div>
+                                <div>
+                                    <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Flight Number</label>
+                                    <input class="segment-flight-no w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg text-sm" placeholder="e.g. AM101" required type="text" value="${prev.flight}">
+                                </div>
+                            </div>
+                            <div class="space-y-sm">
+                                <div>
+                                    <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Arrival (ICAO)</label>
+                                    <input class="segment-arrival w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg font-data-mono text-sm uppercase" placeholder="e.g. EGLL" required type="text" value="${prev.arr}">
+                                </div>
+                                <div>
+                                    <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Date</label>
+                                    <input class="segment-date w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg text-sm" required type="date" value="${prev.date}">
+                                </div>
+                            </div>
+                            <div class="col-span-2">
+                                <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Aircraft</label>
+                                <select class="segment-aircraft w-full bg-surface-container-lowest border border-outline px-md py-sm rounded-lg text-sm appearance-none p-sm" required>
+                                    <option value="">Select Aircraft...</option>
+                                    <option value="N880GL|Bombardier Global 6000|14" ${prev.aircraft === "N880GL|Bombardier Global 6000|14" ? 'selected' : ''}>N880GL - Bombardier Global 6000 (14 Seats)</option>
+                                    <option value="N350CH|Bombardier Challenger 350|9" ${prev.aircraft === "N350CH|Bombardier Challenger 350|9" ? 'selected' : ''}>N350CH - Bombardier Challenger 350 (9 Seats)</option>
+                                    <option value="N450GA|Gulfstream G450|12" ${prev.aircraft === "N450GA|Gulfstream G450|12" ? 'selected' : ''}>N450GA - Gulfstream G450 (12 Seats)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                listContainer.insertAdjacentHTML('beforeend', segmentHtml);
+            }
+        }
+
+        function handleGenerateTrip() {
+            const tripName = document.getElementById('tripNameInput').value.trim();
+            if (!tripName) {
+                showToast("Please enter a trip name.");
+                return;
+            }
+
+            const listContainer = document.getElementById('segmentsList');
+            const entries = listContainer.querySelectorAll('.segment-entry');
+            const segments = [];
+            let dates = '';
+            let datesArr = [];
+
+            for (let i = 0; i < entries.length; i++) {
+                const entry = entries[i];
+                const dep = entry.querySelector('.segment-departure').value.trim().toUpperCase();
+                const arr = entry.querySelector('.segment-arrival').value.trim().toUpperCase();
+                const flightNo = entry.querySelector('.segment-flight-no').value.trim();
+                const date = entry.querySelector('.segment-date').value;
+                const aircraftVal = entry.querySelector('.segment-aircraft').value;
+
+                if (!dep || !arr || !flightNo || !date || !aircraftVal) {
+                    showToast("Please fill out all fields for all segments.");
+                    return;
+                }
+
+                const [tail, model, capacity] = aircraftVal.split('|');
+
+                segments.push({
+                    id: 'S' + Math.floor(Math.random() * 90000 + 10000),
+                    departure: dep,
+                    arrival: arr,
+                    flightNo: flightNo,
+                    aircraft: tail,
+                    aircraftFull: model,
+                    pax: 0,
+                    maxPax: parseInt(capacity),
+                    status: 'PENDING',
+                    date: date,
+                    manifest: []
+                });
+
+                if (date) datesArr.push(date);
+            }
+
+            if (datesArr.length > 0) {
+                datesArr.sort();
+                if (datesArr.length === 1) {
+                    dates = datesArr[0];
+                } else {
+                    dates = `${datesArr[0]} - ${datesArr[datesArr.length - 1]}`;
+                }
+            } else {
+                dates = 'N/A';
+            }
+
+            const newTrip = {
+                id: 'T-' + Math.floor(Math.random() * 9000 + 1000),
+                name: tripName,
+                type: 'Charter',
+                segments: segments,
+                dates: dates
+            };
+
+            const customTrips = JSON.parse(localStorage.getItem('aerolink_trips')) || [];
+            customTrips.push(newTrip);
+            localStorage.setItem('aerolink_trips', JSON.stringify(customTrips));
+
+            // Reset form
+            document.getElementById('tripNameInput').value = '';
+            document.getElementById('segmentCounter').value = 1;
+            updateSegments();
+
+            closeModal('newTripModal');
+            loadData();
+            renderTrips();
+            
+            // Log activity
+            logActivity("New Trip Created", `${newTrip.name} (${newTrip.id}) with ${segments.length} segments`, "info", "flight_takeoff");
+            window.dispatchEvent(new Event('storage'));
+            showToast(`Trip ${newTrip.id} generated successfully.`);
+        }
+
+        // --- Active/Archive Trip Filter ---
+        function setTripFilter(filter) {
+            currentTripFilter = filter;
+            
+            const activeBtn = document.getElementById('filterActiveBtn');
+            const archiveBtn = document.getElementById('filterArchiveBtn');
+            
+            if (filter === 'active') {
+                activeBtn.className = "px-md py-xs bg-surface-container-lowest shadow-sm rounded-md font-label-md text-label-md text-on-surface";
+                archiveBtn.className = "px-md py-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface";
+            } else {
+                archiveBtn.className = "px-md py-xs bg-surface-container-lowest shadow-sm rounded-md font-label-md text-label-md text-on-surface";
+                activeBtn.className = "px-md py-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface";
+            }
+            
+            renderTrips();
+        }
+
+        function toggleArchiveTrip(tripId) {
+            let archived = JSON.parse(localStorage.getItem('aerolink_archived_trips')) || [];
+            if (archived.includes(tripId)) {
+                archived = archived.filter(id => id !== tripId);
+                showToast("Trip unarchived and active.");
+            } else {
+                archived.push(tripId);
+                showToast("Trip archived.");
+            }
+            localStorage.setItem('aerolink_archived_trips', JSON.stringify(archived));
+            renderTrips();
+        }
+
+        // --- Collapse/Expand Trip Toggles ---
+        function toggleTrip(headerEl) {
+            const tableContainer = headerEl.nextElementSibling;
+            const chevron = headerEl.querySelector('.material-symbols-outlined');
+            if (tableContainer) {
+                const isHidden = tableContainer.classList.toggle('hidden');
+                if (chevron) {
+                    chevron.style.transform = isHidden ? 'rotate(-90deg)' : 'rotate(0deg)';
+                }
+            }
+        }
+
+        // --- Rendering Logic ---
+        function renderTrips() {
+            const container = document.getElementById('tripGroupsContainer');
+            container.innerHTML = '';
+
+            const archivedTripIds = JSON.parse(localStorage.getItem('aerolink_archived_trips')) || [];
+
+            const filteredTrips = trips.filter(trip => {
+                const isArchived = archivedTripIds.includes(trip.id);
+                return currentTripFilter === 'active' ? !isArchived : isArchived;
+            });
+
+            if (filteredTrips.length === 0) {
+                container.innerHTML = `
+                    <div class="p-xl text-center text-on-surface-variant font-medium bg-surface-container-lowest rounded-xl border border-outline-variant">
+                        No ${currentTripFilter} trips found.
+                    </div>
+                `;
+                return;
+            }
+
+            filteredTrips.forEach(trip => {
+                const tripCard = document.createElement('div');
+                tripCard.className = 'bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm animate-in fade-in slide-in-from-top-4 duration-500';
+
+                let tableRows = '';
+                trip.segments.forEach(seg => {
+                    const statusColor = seg.status === 'CLEARED' ? 'bg-green-100 text-green-700 border-green-200' : 'bg-amber-100 text-amber-700 border-amber-200';
+                    tableRows += `
+                        <tr class="hover:bg-primary/5 transition-soft border-b border-outline-variant last:border-0">
+                            <td class="px-lg py-md">
+                                <div class="font-data-mono text-data-mono font-bold">${seg.departure}</div>
+                            </td>
+                            <td class="px-lg py-md">
+                                <div class="font-data-mono text-data-mono font-bold">${seg.arrival}</div>
+                            </td>
+                            <td class="px-lg py-md font-body-md text-body-md font-semibold">${seg.flightNo}</td>
+                            <td class="px-lg py-md font-body-sm text-body-sm">${seg.aircraft}</td>
+                            <td class="px-lg py-md font-body-sm text-body-sm">${seg.pax}</td>
+                            <td class="px-lg py-md">
+                                <span class="px-sm py-1 ${statusColor} text-[10px] font-bold rounded-full border">${seg.status}</span>
+                            </td>
+                            <td class="px-lg py-md text-right">
+                                <button class="text-primary font-label-md text-label-md hover:underline" onclick="openManifestEditor('${trip.id}', '${seg.id}')">View Manifest</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                const typeColor = trip.type === 'Executive' ? 'bg-secondary-container text-on-secondary-container' : (trip.type === 'Charter' ? 'bg-tertiary-fixed text-on-tertiary-container' : 'bg-surface-container-high text-on-surface-variant');
+                const isArchived = archivedTripIds.includes(trip.id);
+                const archiveIcon = isArchived ? 'unarchive' : 'archive';
+                const archiveTitle = isArchived ? 'Unarchive Trip' : 'Archive Trip';
+
+                tripCard.innerHTML = `
+                    <div onclick="toggleTrip(this)" class="bg-surface-container-low px-lg py-md flex items-center justify-between cursor-pointer hover:bg-surface-container transition-colors group">
+                        <div class="flex items-center gap-lg">
+                            <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 inline-block">expand_more</span>
+                            <div class="flex items-center gap-sm">
+                                <span class="font-headline-sm text-headline-sm font-bold text-primary">Trip #${trip.id}</span>
+                                <span class="px-sm py-0.5 ${typeColor} text-[10px] font-bold rounded uppercase">${trip.type}</span>
+                            </div>
+                            <div class="h-4 w-[1px] bg-outline-variant"></div>
+                            <span class="font-body-md text-body-md text-on-surface-variant">${trip.segments.length} Segment${trip.segments.length > 1 ? 's' : ''} • ${trip.name} • ${trip.dates}</span>
+                        </div>
+                        <div class="flex gap-sm">
+                            <button onclick="event.stopPropagation(); toggleArchiveTrip('${trip.id}')" title="${archiveTitle}" class="p-xs text-on-surface-variant hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined">${archiveIcon}</span>
+                            </button>
+                            <button onclick="event.stopPropagation();" class="p-xs text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+                            <button onclick="event.stopPropagation();" class="p-xs text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-surface-container-low/50">
+                                <tr>
+                                    <th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Departure</th>
+                                    <th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Arrival</th>
+                                    <th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Flight #</th>
+                                    <th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Aircraft</th>
+                                    <th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">PAX</th>
+                                    <th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Status</th>
+                                    <th class="px-lg py-sm font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>${tableRows}</tbody>
+                        </table>
+                    </div>
+                `;
+                container.appendChild(tripCard);
+            });
+        }
+
+        // --- Manifest Editor Logic ---
+        function openManifestEditor(tripId, segId) {
+            const trip = trips.find(t => t.id === tripId);
+            const seg = trip.segments.find(s => s.id === segId);
+            activeSegment = { tripId, segId };
+
+            tempManifest = [];
+            if (tripId === 'T-ASTROS') {
+                const flights = JSON.parse(localStorage.getItem('aerolink_flights')) || [];
+                const matchedFlight = flights.find(f => f.id === segId);
+                if (matchedFlight && matchedFlight.manifest) {
+                    tempManifest = matchedFlight.manifest.map(m => {
+                        return {
+                            id: m.id || m.passport,
+                            name: m.name,
+                            role: m.type || m.role || 'Player',
+                            passport: m.passport,
+                            dob: m.dob,
+                            expiry: m.expiry,
+                            nationality: m.nationality,
+                            status: 'CLEARED'
+                        };
+                    });
+                }
+            } else {
+                if (seg.manifest) {
+                    tempManifest = [...seg.manifest];
+                } else if (seg.pax > 0) {
+                    for (let i = 0; i < seg.pax; i++) tempManifest.push({ ...roster[i % roster.length] });
+                }
+            }
+
+            document.getElementById('editorTripId').innerText = trip.id;
+            document.getElementById('editorDeparture').innerText = seg.departure;
+            document.getElementById('editorArrival').innerText = seg.arrival;
+            document.getElementById('editorAircraftInfo').innerText = `${seg.aircraftFull} • ${seg.aircraft} • ${seg.maxPax} Seats`;
+
+            // Setup medical kits section visibility
+            const medStatus = localStorage.getItem('aerolink_medical_kits_status');
+            const medSection = document.getElementById('awaitingApprovalSection');
+            if (medSection) {
+                if (medStatus === 'approved' || medStatus === 'rejected') {
+                    medSection.classList.add('hidden');
+                } else {
+                    medSection.classList.remove('hidden');
+                }
+            }
+
+            // Set initial tab
+            switchTab('rosterTab', document.querySelector('.active-tab'));
+
+            renderManifest();
+            renderRoster();
+            renderModalCargo();
+            openModal('manifestEditorModal');
+        }
+
+        function renderRoster() {
+            const rosterContainer = document.getElementById('availableRoster');
+            rosterContainer.innerHTML = '';
+            roster.forEach(person => {
+                if (!tempManifest.find(p => p.id === person.id || p.name === person.name)) {
+                    rosterContainer.innerHTML += `
+                        <div class="flex items-center gap-sm p-sm hover:bg-surface-container rounded-md cursor-pointer transition-colors group" onclick="addPersonById('${person.id}')">
+                            <input class="rounded border-outline text-primary focus:ring-primary roster-check" type="checkbox" data-id="${person.id}" onclick="event.stopPropagation()">
+                            <span class="text-body-md flex-1">${person.name} (${person.role})</span>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function addPersonById(id) {
+            const person = roster.find(p => p.id === id);
+            if (!person) return;
+            const trip = trips.find(t => t.id === activeSegment.tripId);
+            const seg = trip.segments.find(s => s.id === activeSegment.segId);
+
+            if (tempManifest.length >= seg.maxPax) {
+                alert("Aircraft capacity exceeded.");
+                return;
+            }
+
+            tempManifest.push({ ...person });
+            renderManifest();
+            renderRoster();
+        }
+
+        function renderManifest() {
+            const manifestContainer = document.getElementById('manifestList');
+            const paxCountText = document.getElementById('manifestPaxCount');
+            const progressBar = document.getElementById('manifestProgressBar');
+
+            manifestContainer.innerHTML = '';
+
+            tempManifest.forEach(person => {
+                manifestContainer.innerHTML += `
+                    <tr class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors">
+                        <td class="px-lg py-md font-medium">${person.name}</td>
+                        <td class="px-lg py-md text-on-surface-variant text-sm">${person.role}</td>
+                        <td class="px-lg py-md">
+                            <span class="px-sm py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full border border-green-200">CLEARED</span>
+                        </td>
+                        <td class="px-lg py-md text-right">
+                            <button class="text-on-surface-variant hover:text-error transition-colors" onclick="removeFromManifest('${person.id}')"><span class="material-symbols-outlined">delete</span></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            const trip = trips.find(t => t.id === activeSegment.tripId);
+            const seg = trip.segments.find(s => s.id === activeSegment.segId);
+
+            paxCountText.innerText = `${tempManifest.length} / ${seg.maxPax}`;
+            const pct = Math.min(100, (tempManifest.length / seg.maxPax) * 100);
+            progressBar.style.width = pct + '%';
+        }
+
+        function addSelectedToManifest() {
+            const checks = document.querySelectorAll('.roster-check:checked');
+            const trip = trips.find(t => t.id === activeSegment.tripId);
+            const seg = trip.segments.find(s => s.id === activeSegment.segId);
+
+            if (tempManifest.length + checks.length > seg.maxPax) {
+                alert("Aircraft capacity exceeded.");
+                return;
+            }
+
+            checks.forEach(check => {
+                const id = check.dataset.id;
+                const person = roster.find(p => p.id === id);
+                if (person && !tempManifest.find(p => p.id === id)) {
+                    tempManifest.push({ ...person });
+                }
+            });
+
+            renderManifest();
+            renderRoster();
+        }
+
+        function removeFromManifest(id) {
+            tempManifest = tempManifest.filter(p => p.id !== id);
+            renderManifest();
+            renderRoster();
+        }
+
+        function addNewPassengerPrompt() {
+            document.getElementById('paxNameInput').value = '';
+            document.getElementById('paxRoleSelect').value = 'Player';
+            document.getElementById('paxNationalityInput').value = 'United States';
+            document.getElementById('paxPassportInput').value = '';
+            document.getElementById('paxDobInput').value = '1995-01-01';
+            document.getElementById('paxExpiryInput').value = '2030-01-01';
+            openModal('addPassengerModal');
+        }
+
+        function saveNewPassenger(e) {
+            e.preventDefault();
+            const name = document.getElementById('paxNameInput').value;
+            const role = document.getElementById('paxRoleSelect').value;
+            const nationality = document.getElementById('paxNationalityInput').value;
+            const passport = document.getElementById('paxPassportInput').value;
+            const dob = document.getElementById('paxDobInput').value;
+            const expiry = document.getElementById('paxExpiryInput').value;
+            
+            if (!name) return;
+            
+            const newPax = {
+                id: 'pax-' + Date.now(),
+                name: name,
+                role: role,
+                passport: passport || ('P' + Math.floor(Math.random() * 9000 + 1000)),
+                dob: dob || '1995-01-01',
+                expiry: expiry || '2030-01-01',
+                nationality: nationality || 'United States',
+                status: 'CLEARED'
+            };
+            
+            tempManifest.push(newPax);
+            renderManifest();
+            renderRoster();
+            closeModal('addPassengerModal');
+            showToast(`Passenger '${name}' added to manifest.`);
+        }
+
+        function addNewCargoItemPrompt() {
+            document.getElementById('cargoNameInput').value = '';
+            document.getElementById('cargoWeightInput').value = '';
+            document.getElementById('cargoQtyInput').value = '1';
+            document.getElementById('cargoHoldSelect').value = 'FWD';
+            openModal('addCargoModal');
+        }
+
+        function saveNewCargoItem(e) {
+            e.preventDefault();
+            const name = document.getElementById('cargoNameInput').value;
+            const weight = parseInt(document.getElementById('cargoWeightInput').value) || 0;
+            const qty = parseInt(document.getElementById('cargoQtyInput').value) || 1;
+            const hold = document.getElementById('cargoHoldSelect').value;
+            
+            if (!name) return;
+
+            const items = JSON.parse(localStorage.getItem('aerolink_payload_items')) || [
+                { id: 'cargo-1', name: 'Standard Passenger Luggage', type: 'baggage', weight: 600, qty: 12, hold: 'AFT' },
+                { id: 'cargo-2', name: 'Catering & Refreshments', type: 'catering', weight: 150, qty: 1, hold: 'FWD' },
+                { id: 'cargo-3', name: 'Training Equipment', type: 'cargo', weight: 650, qty: 1, hold: 'MID' }
+            ];
+
+            const newItem = {
+                id: 'cargo-' + Date.now(),
+                name: name,
+                type: name.toLowerCase().includes('baggage') || name.toLowerCase().includes('luggage') ? 'baggage' : 'cargo',
+                weight: weight,
+                qty: qty,
+                hold: hold
+            };
+
+            items.push(newItem);
+            localStorage.setItem('aerolink_payload_items', JSON.stringify(items));
+
+            syncCargoWeightsToHolds(items);
+
+            window.dispatchEvent(new Event('storage'));
+            renderModalCargo();
+            closeModal('addCargoModal');
+            showToast(`Cargo item '${name}' added.`);
+        }
+
+        function syncCargoWeightsToHolds(items) {
+            const fwdWeight = items.filter(i => i.hold === 'FWD').reduce((sum, i) => sum + Number(i.weight), 0);
+            const midWeight = items.filter(i => i.hold === 'MID').reduce((sum, i) => sum + Number(i.weight), 0);
+            const aftWeight = items.filter(i => i.hold === 'AFT').reduce((sum, i) => sum + Number(i.weight), 0);
+
+            const equipment = [
+                { id: 'eq-1', name: 'Forward Hold', zone: 'FWD', weight: fwdWeight, maxWeight: 7000 },
+                { id: 'eq-2', name: 'Middle Hold', zone: 'MID', weight: midWeight, maxWeight: 7000 },
+                { id: 'eq-3', name: 'Rear Hold', zone: 'AFT', weight: aftWeight, maxWeight: 7000 }
+            ];
+            localStorage.setItem('aerolink_equipment', JSON.stringify(equipment));
+        }
+
+        function logActivity(text, subtext = '', type = 'info', icon = 'info') {
+            try {
+                let logs = JSON.parse(localStorage.getItem('aerolink_logs')) || [];
+                const newLog = {
+                    id: Date.now(),
+                    text: text,
+                    subtext: subtext,
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' CDT',
+                    type: type,
+                    icon: icon
+                };
+                logs.unshift(newLog);
+                if (logs.length > 10) logs.pop();
+                localStorage.setItem('aerolink_logs', JSON.stringify(logs));
+                window.dispatchEvent(new Event('storage'));
+            } catch (e) {
+                console.error("Error writing activity log:", e);
+            }
+        }
+
+        function approveMedicalKits() {
+            localStorage.setItem('aerolink_medical_kits_status', 'approved');
+            document.getElementById('awaitingApprovalSection').classList.add('hidden');
+            
+            const items = JSON.parse(localStorage.getItem('aerolink_payload_items')) || [];
+            if (!items.some(i => i.id === 'cargo-medical-kits')) {
+                items.push({
+                    id: 'cargo-medical-kits',
+                    name: 'Team Medical Kits',
+                    type: 'medical',
+                    weight: 450,
+                    qty: 8,
+                    hold: 'FWD'
+                });
+                localStorage.setItem('aerolink_payload_items', JSON.stringify(items));
+                syncCargoWeightsToHolds(items);
+            }
+            logActivity("Medical Kits Approved", "Added 450 lbs to FWD hold", "success", "local_shipping");
+            window.dispatchEvent(new Event('storage'));
+            renderModalCargo();
+            showToast("Medical kits approved and added to FWD hold.");
+        }
+
+        function rejectMedicalKits() {
+            localStorage.setItem('aerolink_medical_kits_status', 'rejected');
+            document.getElementById('awaitingApprovalSection').classList.add('hidden');
+            logActivity("Medical Kits Rejected", "Request denied by coordinator", "warning", "close");
+            showToast("Medical kits rejected.");
+        }
+
+        function removeModalCargoItem(id) {
+            let items = JSON.parse(localStorage.getItem('aerolink_payload_items')) || [];
+            items = items.filter(i => i.id !== id);
+            localStorage.setItem('aerolink_payload_items', JSON.stringify(items));
+
+            syncCargoWeightsToHolds(items);
+
+            window.dispatchEvent(new Event('storage'));
+            renderModalCargo();
+        }
+
+        function renderModalCargo() {
+            const container = document.getElementById('modalCargoList');
+            if (!container) return;
+            const items = JSON.parse(localStorage.getItem('aerolink_payload_items')) || [
+                { id: 'cargo-1', name: 'Standard Passenger Luggage', type: 'baggage', weight: 600, qty: 12, hold: 'AFT' },
+                { id: 'cargo-2', name: 'Catering & Refreshments', type: 'catering', weight: 150, qty: 1, hold: 'FWD' },
+                { id: 'cargo-3', name: 'Training Equipment', type: 'cargo', weight: 650, qty: 1, hold: 'MID' }
+            ];
+
+            container.innerHTML = '';
+            items.forEach(item => {
+                let icon = 'luggage';
+                if (item.type === 'catering') icon = 'nutrition';
+                if (item.type === 'cargo' || item.type === 'medical') icon = 'sports_football';
+                if (item.name.toLowerCase().includes('medical') || item.type === 'medical') icon = 'medical_services';
+
+                const div = document.createElement('div');
+                div.className = 'p-md flex justify-between items-center';
+                div.innerHTML = `
+                    <div class="flex items-center gap-md">
+                        <span class="material-symbols-outlined text-on-surface-variant">${icon}</span>
+                        <div>
+                            <p class="font-body-md font-bold">${item.name}</p>
+                            <p class="text-xs text-on-surface-variant">${item.qty} item${item.qty > 1 ? 's' : ''} • ${item.weight} lbs (Hold: ${item.hold})</p>
+                        </div>
+                    </div>
+                    <button class="text-on-surface-variant hover:text-error transition-colors" onclick="removeModalCargoItem('${item.id}')">
+                        <span class="material-symbols-outlined">delete</span>
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+
+            // Recalculate weights in header
+            const totalLoad = items.reduce((sum, i) => sum + Number(i.weight), 0);
+            const totalLoadHeader = document.querySelector('#equipmentTab p.font-data-mono.text-primary');
+            if (totalLoadHeader) {
+                totalLoadHeader.innerText = `${totalLoad.toLocaleString()} lbs`;
+            }
+        }
+
+        function openManifestPreview() {
+            if (!activeSegment) return;
+            const trip = trips.find(t => t.id === activeSegment.tripId);
+            const seg = trip.segments.find(s => s.id === activeSegment.segId);
+            
+            document.getElementById('prevTripId').innerText = trip.id;
+            document.getElementById('prevDate').innerText = `Date: ${seg.date || trip.dates}`;
+            document.getElementById('prevRoute').innerText = `${seg.departure} ➔ ${seg.arrival}`;
+            document.getElementById('prevAircraft').innerText = seg.aircraftFull || seg.aircraft;
+            
+            let tail = 'N880GL';
+            if (activeSegment.tripId === 'T-ASTROS') {
+                const flights = JSON.parse(localStorage.getItem('aerolink_flights')) || [];
+                const matchedFlight = flights.find(f => f.id === activeSegment.segId);
+                if (matchedFlight) tail = matchedFlight.tail || 'N880GL';
+            }
+            document.getElementById('prevTail').innerText = tail;
+            document.getElementById('prevFlightNo').innerText = seg.flightNo;
+            
+            const tbody = document.getElementById('previewPaxTableBody');
+            tbody.innerHTML = '';
+            if (tempManifest.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-md py-sm text-center text-slate-500 italic">No passengers checked in.</td>
+                    </tr>
+                `;
+            } else {
+                tempManifest.forEach((pax, index) => {
+                    tbody.innerHTML += `
+                        <tr class="divide-x divide-slate-200">
+                            <td class="px-md py-sm font-mono text-slate-500">${index + 1}</td>
+                            <td class="px-md py-sm font-bold text-slate-800">${pax.name}</td>
+                            <td class="px-md py-sm text-slate-600">${pax.role}</td>
+                            <td class="px-md py-sm font-mono text-slate-600">${pax.passport || 'N/A'}</td>
+                            <td class="px-md py-sm text-slate-600">${pax.nationality || 'United States'}</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            // Render cargo items in print preview
+            const previewCargoBody = document.getElementById('previewCargoTableBody');
+            if (previewCargoBody) {
+                previewCargoBody.innerHTML = '';
+                const cargoItems = JSON.parse(localStorage.getItem('aerolink_payload_items')) || [];
+                if (cargoItems.length === 0) {
+                    previewCargoBody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="px-md py-sm text-center text-slate-500 italic">No cargo or baggage registered.</td>
+                        </tr>
+                    `;
+                } else {
+                    cargoItems.forEach((item, index) => {
+                        previewCargoBody.innerHTML += `
+                            <tr class="divide-x divide-slate-200">
+                                <td class="px-md py-sm font-mono text-slate-500">${index + 1}</td>
+                                <td class="px-md py-sm font-bold text-slate-800">${item.name}</td>
+                                <td class="px-md py-sm text-slate-600">${item.qty}</td>
+                                <td class="px-md py-sm font-mono text-slate-600">${item.weight} lbs</td>
+                                <td class="px-md py-sm text-slate-600">${item.hold || 'Unassigned'}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            }
+            
+            openModal('manifestPreviewModal');
+        }
+
+        function saveManifest() {
+            const trip = trips.find(t => t.id === activeSegment.tripId);
+            const seg = trip.segments.find(s => s.id === activeSegment.segId);
+
+            seg.pax = tempManifest.length;
+            if (seg.pax > 0 && seg.status === 'DRAFT') seg.status = 'PENDING';
+
+            // Map tempManifest back to aerolink_contacts format
+            const contacts = JSON.parse(localStorage.getItem('aerolink_contacts')) || [];
+            const updatedManifest = tempManifest.map(pax => {
+                const matchedContact = contacts.find(c => c.id === pax.id || c.name === pax.name);
+                if (matchedContact) {
+                    return matchedContact;
+                }
+                return {
+                    name: pax.name,
+                    passport: pax.passport || `P${1000 + Math.floor(Math.random()*1000)}`,
+                    dob: pax.dob || '1995-01-01',
+                    expiry: pax.expiry || '2030-01-01',
+                    nationality: pax.nationality || 'United States',
+                    type: pax.role || pax.type || 'Player'
+                };
+            });
+
+            if (activeSegment.tripId === 'T-ASTROS') {
+                const flights = JSON.parse(localStorage.getItem('aerolink_flights')) || [];
+                const matchedFlightIndex = flights.findIndex(f => f.id === seg.id || f.id === seg.flightNo);
+                if (matchedFlightIndex !== -1) {
+                    flights[matchedFlightIndex].manifest = updatedManifest;
+                    localStorage.setItem('aerolink_flights', JSON.stringify(flights));
+                    window.dispatchEvent(new Event('storage'));
+                }
+            } else {
+                seg.manifest = tempManifest;
+            }
+
+            // Save custom trips to localStorage
+            const customTrips = trips.filter(t => t.id !== 'T-ASTROS');
+            localStorage.setItem('aerolink_trips', JSON.stringify(customTrips));
+
+            loadData();
+            renderTrips();
+            closeModal('manifestEditorModal');
+            showToast("Manifest updated successfully.");
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 bg-inverse-surface text-inverse-on-surface px-lg py-md rounded-lg shadow-2xl z-[100] flex items-center gap-sm animate-in slide-in-from-right-full';
+            toast.innerHTML = `
+                <span class="material-symbols-outlined text-emerald-400">check_circle</span>
+                <span class="font-label-md">${message}</span>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Initialize Menu Drawer Elements
+        const menuBtn = document.getElementById('menu-btn');
+        const closeDrawerBtn = document.getElementById('close-drawer-btn');
+        const drawerOverlay = document.getElementById('drawer-overlay');
+        const navDrawer = document.getElementById('nav-drawer');
+
+        function openDrawer() {
+            navDrawer.classList.remove('-translate-x-full');
+            navDrawer.classList.add('translate-x-0');
+            drawerOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            drawerOverlay.classList.add('opacity-100', 'pointer-events-auto');
+        }
+
+        function closeDrawer() {
+            navDrawer.classList.remove('translate-x-0');
+            navDrawer.classList.add('-translate-x-full');
+            drawerOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+            drawerOverlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+        if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+        if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+        // Highlight navigation link
+        const pathName = window.location.pathname.split('/').pop() || 'manifest.html';
+        const drawerLinks = document.querySelectorAll('#nav-drawer nav a');
+        drawerLinks.forEach(link => {
+            const href = link.getAttribute('href') || '';
+            const hrefFile = href.split('/').pop();
+            if (hrefFile === pathName || (pathName === 'manifest.html' && hrefFile === 'manifest.html')) {
+                link.classList.add('bg-primary/10', 'text-primary', 'font-black');
+                const icon = link.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+            }
+        });
+
+        // Initialize state on DOM load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            renderTrips();
+        });
+
+        // Listen for storage events from other pages
+        window.addEventListener('storage', (e) => {
+            if (['aerolink_contacts', 'aerolink_flights'].includes(e.key)) {
+                loadData();
+                renderTrips();
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

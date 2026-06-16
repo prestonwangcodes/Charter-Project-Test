@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html class="light" lang="en" style="">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Equipment Storage Planner | STRATOS OPS</title>
+  <link href="../style.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;900&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+  <link href="css/equip.css" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#76777d",
+            "tertiary": "#000000",
+            "on-surface": "#191c1e",
+            "secondary-fixed": "#d8e2ff",
+            "tertiary-fixed-dim": "#b7c8e1",
+            "surface": "#f7f9fb",
+            "error": "#ba1a1a",
+            "on-background": "#191c1e",
+            "surface-tint": "#565e74",
+            "secondary-fixed-dim": "#adc6ff",
+            "on-secondary-container": "#fefcff",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#2d3133",
+            "surface-variant": "#e0e3e5",
+            "secondary-container": "#2170e4",
+            "primary-fixed": "#dae2fd",
+            "on-secondary-fixed-variant": "#004395",
+            "on-secondary-fixed": "#001a42",
+            "primary-fixed-dim": "#bec6e0",
+            "secondary": "#0058be",
+            "primary": "#000000",
+            "on-error": "#ffffff",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#45464d",
+            "tertiary-fixed": "#d3e4fe",
+            "tertiary-container": "#0b1c30",
+            "on-primary-fixed": "#131b2e",
+            "on-tertiary-fixed-variant": "#38485d",
+            "surface-container-low": "#f2f4f6",
+            "surface-container-highest": "#e0e3e5",
+            "on-tertiary-container": "#75859d",
+            "inverse-on-surface": "#eff1f3",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#0b1c30",
+            "outline-variant": "#c6c6cd",
+            "surface-dim": "#d8dadc",
+            "surface-bright": "#f7f9fb",
+            "primary-container": "#131b2e",
+            "on-primary-fixed-variant": "#3f465c",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "background": "#f7f9fb",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#bec6e0",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#7c839b",
+            "surface-container": "#eceef0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "xs": "4px",
+            "margin-desktop": "32px",
+            "gutter": "24px",
+            "xl": "48px",
+            "lg": "24px",
+            "base": "4px",
+            "md": "16px",
+            "margin-mobile": "16px",
+            "sm": "8px",
+            "max-width": "1440px"
+          },
+          "fontFamily": {
+            "label-md": ["Geist"],
+            "headline-md": ["Geist"],
+            "body-lg": ["Inter"],
+            "display-lg": ["Geist"],
+            "body-sm": ["Inter"],
+            "mono-sm": ["Geist Mono"],
+            "headline-lg-mobile": ["Geist"],
+            "headline-lg": ["Geist"],
+            "body-md": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      body > * {
+        display: none !important;
+      }
+      #cargoPreviewModal {
+        display: block !important;
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #cargoPreviewModal .absolute {
+        display: none !important;
+      }
+      #cargoPreviewModal .no-print {
+        display: none !important;
+      }
+      #printableCargoContent {
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="flex h-screen overflow-hidden text-on-surface bg-surface-dim selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+  <!-- Navigation Drawer (Sidebar) -->
+  <div id="nav-drawer"
+    class="fixed top-0 left-0 h-full w-72 bg-surface-bright border-r border-outline-variant/30 z-50 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="h-16 flex items-center justify-between px-md border-b border-outline-variant/30">
+      <div class="flex items-center gap-sm">
+        <h2 class="text-headline-sm font-black text-primary tracking-tighter uppercase">Orbit Command</h2>
+      </div>
+      <button id="close-drawer-btn"
+        class="p-1 rounded-full hover:bg-surface-container transition-colors focus:outline-none flex items-center justify-center"
+        aria-label="Close Menu">
+        <span class="material-symbols-outlined text-primary text-[24px]">close</span>
+      </button>
+    </div>
+
+    <!-- Drawer Nav Content -->
+    <nav class="flex-1 py-md px-sm space-y-1 overflow-y-auto">
+      <!-- DASH -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../index.html" data-nav="dash">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+        <span class="font-label-caps text-[11px] tracking-wider">DASH</span>
+      </a>
+      <!-- MANIFEST -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../manifest-page/manifest.html" data-nav="manifest">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">receipt_long</span>
+        <span class="font-label-caps text-[11px] tracking-wider">MANIFEST</span>
+      </a>
+      <!-- ROSTER -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../roster-page/roster.html" data-nav="roster">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">group</span>
+        <span class="font-label-caps text-[11px] tracking-wider">ROSTER</span>
+      </a>
+      <!-- EQUIP -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="equip.html" data-nav="equip">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">precision_manufacturing</span>
+        <span class="font-label-caps text-[11px] tracking-wider">EQUIP</span>
+      </a>
+      <!-- CONTACTS -->
+      <a class="flex items-center gap-md px-md py-3 rounded-xl transition-all active:scale-[0.98] group"
+        href="../contact-page/contact.html" data-nav="contacts">
+        <span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform"
+          style="font-variation-settings: 'FILL' 0;">contact_page</span>
+        <span class="font-label-caps text-[11px] tracking-wider">CONTACTS</span>
+      </a>
+    </nav>
+
+    <!-- Drawer Footer -->
+    <div class="p-md border-t border-outline-variant/20 bg-surface-container-low/50">
+      <div class="flex items-center gap-md">
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary">
+          SO
+        </div>
+        <div>
+          <p class="text-[12px] font-bold text-primary">Sarah Officer</p>
+          <p class="text-[10px] text-on-surface-variant font-medium">Ops Coordinator</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawer-overlay"
+    class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-300">
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col overflow-hidden transition-all">
+    <!-- TopNavBar -->
+    <!-- TopNavBar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant shadow-sm z-10 flex justify-between items-center w-full px-margin-desktop h-16">
+      <div class="flex items-center gap-lg flex-1">
+        <button class="p-xs hover:bg-surface-container-high rounded-lg transition-colors mr-md"
+          id="menu-btn">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+          <div
+            class="flex items-center bg-surface-container-low px-md py-sm rounded-lg border border-outline-variant w-full max-w-md group focus-within:ring-2 focus-within:ring-secondary/20 transition-all">
+            <span
+              class="material-symbols-outlined text-on-surface-variant mr-sm group-focus-within:text-secondary transition-colors"
+              data-icon="search">search</span>
+            <input
+              id="cargo-search"
+              class="bg-transparent border-none focus:ring-0 text-body-sm w-full outline-none placeholder:text-on-surface-variant/50"
+              placeholder="Search manifest items, SKU, or personnel..." type="text">
+          </div>
+        </div>
+        <div class="flex items-center gap-md">
+          <!-- Unit Conversion Toggle -->
+          <div class="flex items-center bg-surface-container-low border border-outline-variant rounded-lg p-1 mr-md">
+            <button
+              class="unit-toggle-btn px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest transition-all duration-200 bg-primary text-on-primary"
+              data-unit="LBS">LBS</button>
+            <button
+              class="unit-toggle-btn px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest transition-all duration-200 text-on-surface-variant hover:bg-surface-container-high"
+              data-unit="KGS">KGS</button>
+          </div>
+          <div
+            class="flex items-center gap-xs px-md py-1.5 bg-surface-container-high rounded-full border border-outline-variant">
+            <span class="material-symbols-outlined text-[16px] text-secondary">cloud</span>
+            <span class="text-[11px] font-bold text-on-surface">LAX: 72°F Clear</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Canvas -->
+      <main class="flex-1 overflow-y-auto p-lg bg-background custom-scrollbar">
+        <div class="max-w-[1440px] mx-auto space-y-lg pb-10">
+        <!-- Relocated Action/Status Bar -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col sm:flex-row items-center justify-between gap-md shadow-sm">
+          <div class="flex items-center gap-lg">
+            <div class="flex flex-col">
+              <span class="text-[10px] font-black uppercase tracking-[0.2em] text-on-surface-variant">Last Revision</span>
+              <p class="text-[12px] font-mono-tech font-bold text-primary">14:22 UTC <span class="text-secondary ml-1">@A_MERCER</span></p>
+            </div>
+            <div class="h-10 w-px bg-outline-variant/50"></div>
+            <div class="flex items-center gap-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+              <span class="text-[11px] font-black uppercase text-on-surface-variant tracking-wider">Ground Operations Synced</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-md">
+            <button onclick="printManifest()" class="px-md py-2.5 bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest transition-all rounded-lg text-on-surface font-bold text-[12px] uppercase tracking-wider flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]">print</span>
+              Print Manifest
+            </button>
+            <button onclick="storeTemplate()" class="px-md py-2.5 bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest transition-all rounded-lg text-on-surface font-bold text-[12px] uppercase tracking-wider flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]">save_as</span>
+              Store Template
+            </button>
+            <div class="h-10 w-px bg-outline-variant/50 mx-1"></div>
+            <button onclick="sealAndDispatch()" class="px-xl py-3 bg-primary text-white hover:bg-black/90 transition-all rounded-lg font-black text-[13px] uppercase tracking-[0.2em] flex items-center gap-sm shadow-xl active:scale-95">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Seal &amp; Dispatch Manifest
+            </button>
+          </div>
+        </div>
+        <!-- Header & Metrics -->
+        <div class="flex flex-col lg:flex-row gap-gutter">
+          <div class="flex-1 space-y-md">
+            <div class="flex items-center gap-md">
+              <div class="w-12 h-12 bg-primary flex items-center justify-center rounded-lg shadow-lg">
+                <span class="material-symbols-outlined text-white text-3xl">flight_takeoff</span>
+              </div>
+              <div>
+                <h2 class="font-headline-lg text-headline-lg text-primary tracking-tight font-black uppercase italic">
+                  <span class="text-[14px] font-bold tracking-[0.2em] text-secondary block mb-1 not-italic">FLIGHT
+                    NO.</span><span id="flight-no">AA2405</span></h2>
+                <div class="flex items-center gap-xs mt-1">
+                  <span id="flight-carrier"
+                    class="px-2 py-0.5 bg-secondary text-on-secondary text-[10px] font-bold rounded uppercase tracking-widest">American
+                    Airlines</span>
+                  <span id="flight-route" class="text-[11px] font-medium text-on-surface-variant flex items-center gap-1 ml-2">
+                    <span class="material-symbols-outlined text-[14px]">location_on</span> IAH
+                    <span class="material-symbols-outlined text-[14px]">arrow_forward</span> LAX
+                  </span>
+                  <span class="h-3 w-px bg-outline-variant mx-1"></span>
+                  <span id="flight-pax-badge"
+                    class="flex items-center gap-1 px-2 py-0.5 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded uppercase tracking-widest border border-outline-variant/50">
+                    <span class="material-symbols-outlined text-[12px]">person</span>
+                    <span id="flight-pax-count">162</span> PAX
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="bg-surface-container-low border border-outline-variant rounded p-sm">
+                <p class="text-[9px] uppercase font-bold text-on-surface-variant/60 tracking-wider">Departure</p>
+                <p id="flight-departure" class="font-mono-tech text-[13px] font-bold">14:45 CST</p>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded p-sm">
+                <p class="text-[9px] uppercase font-bold text-on-surface-variant/60 tracking-wider">Aircraft</p>
+                <p id="flight-aircraft" class="font-mono-tech text-[13px] font-bold">B737-800</p>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded p-sm">
+                <p class="text-[9px] uppercase font-bold text-on-surface-variant/60 tracking-wider">Tail</p>
+                <p id="flight-tail" class="font-mono-tech text-[13px] font-bold text-secondary">N737SW</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-md">
+            <!-- Total Payload Metric -->
+            <div class="glass-panel rounded-xl min-w-[220px] flex items-center gap-md p-md">
+              <div class="relative w-16 h-16 flex-shrink-0">
+                <svg class="w-16 h-16">
+                  <circle class="text-surface-container-high" cx="32" cy="32" fill="transparent" r="28"
+                    stroke="currentColor" stroke-width="6"></circle>
+                  <circle id="total-payload-ring" class="text-secondary progress-ring-circle" cx="32" cy="32" fill="transparent" r="28"
+                    stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="84.4" stroke-linecap="round"
+                    stroke-width="6" style="stroke-dasharray: 175.929, 175.929;"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span id="total-payload-pct" class="font-mono-tech text-[12px] font-bold">48%</span>
+                </div>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase text-on-surface-variant/60 tracking-widest leading-none mb-1">
+                  Total Payload</p>
+                <div class="flex items-baseline gap-1">
+                  <span id="total-payload-weight" class="font-mono-tech text-xl font-black text-primary weight-val"
+                    data-base-lbs="2350">2,350</span>
+                  <span class="text-[11px] text-on-surface-variant font-medium unit-label">lbs</span>
+                </div>
+              </div>
+            </div>
+            <div class="glass-panel rounded-xl min-w-[220px] flex flex-col justify-center gap-2 p-md">
+              <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+                <p class="text-[10px] font-bold uppercase text-on-surface-variant/60 tracking-widest leading-none">Total
+                  PAX</p>
+                <div class="flex items-baseline gap-1"><span id="metric-pax-count"
+                    class="font-mono-tech text-[14px] font-black text-secondary">162</span><span
+                    class="text-[10px] text-on-surface-variant font-medium uppercase">Count</span></div>
+              </div>
+              <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+                <p class="text-[10px] font-bold uppercase text-on-surface-variant/60 tracking-widest leading-none">PAX
+                  Weight</p>
+                <div class="flex items-baseline gap-1"><span id="metric-pax-weight"
+                    class="font-mono-tech text-[14px] font-black text-primary weight-val"
+                    data-base-lbs="185">185</span><span
+                    class="text-[10px] text-on-surface-variant font-medium unit-label">lbs</span><span
+                    class="text-[9px] text-secondary font-bold ml-1">(AVG)</span></div>
+              </div>
+              <div class="flex items-center justify-between">
+                <p class="text-[10px] font-bold uppercase text-on-surface-variant/60 tracking-widest leading-none">
+                  Carry-on</p>
+                <div class="flex items-baseline gap-1"><span id="metric-carryon-weight"
+                    class="font-mono-tech text-[14px] font-black text-primary weight-val"
+                    data-base-lbs="11">11</span><span
+                    class="text-[10px] text-on-surface-variant font-medium unit-label">lbs</span></div>
+              </div>
+            </div>
+            <!-- Available Capacity Metric -->
+            <div class="glass-panel rounded-xl min-w-[220px] flex items-center gap-md p-md">
+              <div class="relative w-16 h-16 flex-shrink-0">
+                <svg class="w-16 h-16">
+                  <circle class="text-surface-container-high" cx="32" cy="32" fill="transparent" r="28"
+                    stroke="currentColor" stroke-width="6"></circle>
+                  <circle id="mission-total-ring" class="text-primary progress-ring-circle" cx="32" cy="32" fill="transparent" r="28"
+                    stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="137.2" stroke-linecap="round"
+                    stroke-width="6" style="stroke-dasharray: 175.929, 175.929;"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span id="mission-total-pct" class="font-mono-tech text-[12px] font-bold text-on-surface-variant">22%</span>
+                </div>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase text-on-surface-variant/60 tracking-widest leading-none mb-1">
+                  Mission Total</p>
+                <div class="flex items-baseline gap-1">
+                  <span id="mission-total-weight" class="font-mono-tech text-xl font-black text-primary weight-val"
+                    data-base-lbs="34102">34,102</span>
+                  <span class="text-[11px] text-on-surface-variant font-medium unit-label">lbs</span>
+                </div>
+                <p class="text-[10px] text-on-surface-variant font-medium mt-1 uppercase tracking-tighter">Incl. PAX +
+                  Carry-on + Gear</p>
+                <div class="mt-2 pt-2 border-t border-outline-variant/30">
+                  <p
+                    class="text-[9px] font-bold uppercase text-on-surface-variant/60 tracking-widest leading-none mb-1">
+                    Max Capacity (MTOW)</p>
+                  <div class="flex items-baseline gap-1">
+                    <span id="max-capacity-weight" class="font-mono-tech text-xl font-black text-primary weight-val"
+                       data-base-lbs="155000">155,000</span>
+                    <span class="text-[10px] text-on-surface-variant font-medium unit-label">lbs</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter">
+          <!-- Main Cargo Table Column -->
+          <div class="col-span-12 space-y-gutter">
+            <!-- Quick Entry Section -->
+            <section
+              class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+              <div
+                class="px-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low p-sm">
+                <div class="flex items-center gap-sm">
+                  <div class="bg-primary text-on-primary p-1 rounded">
+                    <span class="material-symbols-outlined text-[16px]">bolt</span>
+                  </div>
+                  <h3 class="font-label-md text-label-md font-bold text-primary uppercase tracking-wider">Rapid Entry
+                    Console</h3>
+                </div>
+                <div class="flex items-center gap-md">
+                  <div class="relative">
+                    <select
+                      class="appearance-none bg-surface border-2 border-secondary/20 hover:border-secondary transition-colors text-secondary font-bold px-sm pr-10 rounded text-[11px] uppercase tracking-wider focus:ring-2 focus:ring-secondary/20 outline-none cursor-pointer py-2.5">
+                      <option value="">Preset: NFL - Houston Texans</option>
+                      <option value="houston_astros">MLB: Houston Astros</option>
+                      <option value="dallas_cowboys">NFL: Dallas Cowboys</option>
+                      <option value="ny_yankees">MLB: New York Yankees</option>
+                      <option value="custom">Standard Freight</option>
+                    </select>
+                    <span
+                      class="material-symbols-outlined absolute right-2 top-1/2 text-[18px] pointer-events-none text-secondary -translate-y-1/2">unfold_more</span>
+                  </div>
+                  <button
+                    class="flex items-center gap-xs px-md py-1.5 bg-secondary text-white hover:bg-secondary/90 transition-colors rounded font-bold text-[11px] uppercase tracking-wider shadow-sm active:scale-95">
+                    <span class="material-symbols-outlined text-[14px]">sync</span>
+                    <span class="">Sync League Roster</span>
+                  </button>
+                  <button
+                    class="p-1.5 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded">
+                    <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                  </button>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest/50 p-md">
+                <div class="grid grid-cols-12 gap-md items-end">
+                  <div class="col-span-4 space-y-xs">
+                    <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Asset ID
+                      / PAX Name</label>
+                    <input id="new-item-name"
+                      class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-medium"
+                      placeholder="e.g., #EQ-PRIME-01" type="text">
+                  </div>
+                  <div class="col-span-1 space-y-xs">
+                    <label
+                      class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Qty</label>
+                    <input id="new-item-qty"
+                      class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-mono-tech text-center"
+                      type="number" value="1">
+                  </div>
+                  <div class="col-span-2 space-y-xs">
+                    <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Unit
+                      Wt</label>
+                    <div class="relative">
+                      <input id="new-item-weight"
+                        class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm pr-8 text-body-sm font-mono-tech text-right"
+                        placeholder="0.0" type="number">
+                      <span
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-[9px] text-on-surface-variant font-bold uppercase unit-label">lb</span>
+                    </div>
+                  </div>
+                  <div class="col-span-3 space-y-xs gap-sm">
+                    <label
+                      class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Category</label>
+                    <select id="new-item-category"
+                      class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm py-2.5">
+                      <option>Game Day Essentials</option>
+                      <option>Medical / Trauma</option>
+                      <option>Media / Broadcasting</option>
+                      <option>Team Gear</option>
+                      <option>PAX Checked Bag</option>
+                    </select>
+                  </div>
+                  <div class="col-span-2">
+                    <button id="add-row-btn"
+                      class="w-full py-sm bg-primary text-on-primary font-bold text-[12px] uppercase tracking-widest rounded-lg flex items-center justify-center gap-xs hover:bg-black/80 active:scale-95 transition-all shadow-md">
+                      <span class="material-symbols-outlined text-[18px]">add</span>
+                      Add Row
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- Manifest Table Section -->
+            <section
+              class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+              <div class="custom-scrollbar overflow-x-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead
+                    class="bg-surface-container-low/80 backdrop-blur-sm sticky top-0 z-10 border-b border-outline-variant">
+                    <tr>
+                      <th
+                        class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-black tracking-[0.15em] py-2 px-sm">
+                        System ID</th>
+                      <th
+                        class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-black tracking-[0.15em] py-2 px-sm min-w-[220px]">
+                        Description &amp; Classification</th>
+                      <th
+                        class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-black tracking-[0.15em] text-center py-2 px-sm">
+                        PAX WT</th>
+                      <th
+                        class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-black tracking-[0.15em] text-center py-2 px-sm">
+                        CARRY-ON</th>
+                      <th
+                        class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-black tracking-[0.15em] text-center py-2 px-sm">
+                        Unit/Qty</th>
+                      <th
+                        class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-black tracking-[0.15em] text-right py-2 px-sm">
+                        Agg. Mass (<span class="unit-label-upper">LB</span>)</th>
+                      <th
+                        class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-black tracking-[0.15em] py-2 px-sm">
+                        Allocation</th>
+                      <th class="border-b border-outline-variant py-2 px-sm" style="opacity: 0;">OPS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cargo-tbody" class="divide-y divide-outline-variant/30">
+                    <tr class="hover:bg-surface-container-low transition-colors group">
+                      <td class="font-mono-tech text-[11px] text-secondary font-bold py-1 px-sm">#TK-8902</td>
+                      <td class="py-1 px-sm min-w-[220px]">
+                        <div class="flex flex-col">
+                          <span class="font-bold text-on-surface text-[13px] block">Advanced Trauma Med-Station</span>
+                          <div class="flex gap-1 mt-1">
+                            <span
+                              class="px-1.5 py-0.5 bg-red-100 text-red-700 text-[9px] font-bold uppercase rounded border border-red-200 block">Critical
+                              Medical</span>
+                            <span
+                              class="px-1.5 py-0.5 bg-surface-container-high text-on-surface-variant text-[9px] font-bold uppercase rounded border border-outline-variant/50 block">Priority
+                              1</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td
+                        class="text-center font-mono-tech text-[13px] font-bold text-on-surface-variant/40 py-1 px-sm">—
+                      </td>
+                      <td
+                        class="text-center font-mono-tech text-[13px] font-bold text-on-surface-variant/40 py-1 px-sm">—
+                      </td>
+                      <td class="text-center font-mono-tech text-[13px] font-bold text-primary py-1 px-sm">04 <span
+                          class="text-[10px] text-on-surface-variant/40 font-normal">PCS</span></td>
+                      <td class="text-right font-mono-tech font-black text-primary py-1 px-sm">
+                        <span class="weight-val" data-base-lbs="128.0">128.0</span> <span
+                          class="text-[10px] font-normal opacity-60 unit-label-upper">LB</span>
+                      </td>
+                      <td class="py-1 px-sm">
+                        <div class="relative w-32">
+                          <select
+                            class="w-full appearance-none bg-secondary-container text-on-secondary-container text-[11px] font-bold rounded uppercase px-sm pr-6 border-none cursor-pointer py-2.5">
+                            <option selected="">Pit 1 (FWD)</option>
+                            <option>Pit 2 (FWD)</option>
+                            <option>Pit 3 (AFT)</option>
+                            <option>Pit 4 (AFT)</option>
+                          </select>
+                          <span
+                            class="material-symbols-outlined absolute right-1.5 top-1/2 text-[14px] pointer-events-none -translate-y-1/2">expand_more</span>
+                        </div>
+                      </td>
+                      <td class="text-right py-1 flex-shrink-0 px-sm w-16"><button
+                          class="material-symbols-outlined text-on-surface-variant/40 hover:text-secondary transition-colors mr-sm"
+                          data-icon="edit"
+                          onclick="const menu = document.getElementById('precision-edit-menu'); const row = this.closest('tr'); const name = row.querySelector('td:nth-child(2) span.font-bold').innerText; const weight = row.querySelector('.weight-val').dataset.baseLbs; const qty = row.querySelector('td:nth-child(5)').innerText.split(' ')[0]; document.getElementById('edit-item-name').value = name; document.getElementById('edit-item-weight').value = weight; document.getElementById('edit-item-qty').value = qty; menu.classList.remove('hidden'); menu.classList.add('flex');">edit</button><button
+                          class="material-symbols-outlined text-on-surface-variant/40 hover:text-error transition-colors"
+                          data-icon="delete"
+                          onclick="const modal = document.getElementById('delete-confirmation-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');">delete</button>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-surface-container-low transition-colors group bg-surface-container-low/20 bg-secondary/5 border-l-4 border-secondary">
+                      <td class="font-mono-tech text-[11px] text-secondary font-bold py-1 px-sm">#EQ-5512</td>
+                      <td class="py-1 px-sm min-w-[220px]">
+                        <div class="flex flex-col">
+                          <span class="font-bold text-on-surface text-[13px] block">Team Apparel Trunk (2024
+                            Series)</span>
+                          <div class="flex gap-1 mt-1">
+                            <span
+                              class="px-1.5 py-0.5 bg-blue-100 text-blue-700 text-[9px] font-bold uppercase rounded border border-blue-200 block">Game
+                              Day Essential</span>
+                            <span
+                              class="px-1.5 py-0.5 bg-surface-container-high text-on-surface-variant text-[9px] font-bold uppercase rounded border border-outline-variant/50 block">Team
+                              Default</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td
+                        class="text-center font-mono-tech text-[13px] font-bold text-on-surface-variant/40 py-1 px-sm">—
+                      </td>
+                      <td
+                        class="text-center font-mono-tech text-[13px] font-bold text-on-surface-variant/40 py-1 px-sm">—
+                      </td>
+                      <td class="text-center font-mono-tech text-[13px] font-bold text-primary py-1 px-sm">26 <span
+                          class="text-[10px] text-on-surface-variant/40 font-normal">PCS</span></td>
+                      <td class="text-right font-mono-tech font-black text-primary py-1 px-sm">
+                        <span class="weight-val" data-base-lbs="780.0">780.0</span> <span
+                          class="text-[10px] font-normal opacity-60 unit-label-upper">LB</span>
+                      </td>
+                      <td class="py-1 px-sm">
+                        <div class="relative w-32">
+                          <select
+                            class="w-full appearance-none bg-secondary-container text-on-secondary-container text-[11px] font-bold rounded uppercase px-sm pr-6 border-none cursor-pointer py-2.5">
+                            <option>Pit 1 (FWD)</option>
+                            <option selected="">Pit 2 (FWD)</option>
+                            <option>Pit 3 (AFT)</option>
+                            <option>Pit 4 (AFT)</option>
+                          </select>
+                          <span
+                            class="material-symbols-outlined absolute right-1.5 top-1/2 text-[14px] pointer-events-none -translate-y-1/2">expand_more</span>
+                        </div>
+                      </td>
+                      <td class="text-right py-1 flex-shrink-0 px-sm w-16"><button
+                          class="material-symbols-outlined text-on-surface-variant/40 hover:text-secondary transition-colors mr-sm"
+                          data-icon="edit"
+                          onclick="const menu = document.getElementById('precision-edit-menu'); const row = this.closest('tr'); const name = row.querySelector('td:nth-child(2) span.font-bold').innerText; const weight = row.querySelector('.weight-val').dataset.baseLbs; const qty = row.querySelector('td:nth-child(5)').innerText.split(' ')[0]; document.getElementById('edit-item-name').value = name; document.getElementById('edit-item-weight').value = weight; document.getElementById('edit-item-qty').value = qty; menu.classList.remove('hidden'); menu.classList.add('flex');">edit</button><button
+                          class="material-symbols-outlined text-on-surface-variant/40 hover:text-error transition-colors"
+                          data-icon="delete"
+                          onclick="const modal = document.getElementById('delete-confirmation-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');">delete</button>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-low transition-colors group">
+                      <td class="font-mono-tech text-[11px] text-secondary font-bold py-1 px-sm">#AV-4421</td>
+                      <td class="py-1 px-sm min-w-[220px]">
+                        <div class="flex flex-col">
+                          <span class="font-bold text-on-surface text-[13px] block">Encrypted Comms Suite
+                            (Sat-Link)</span>
+                          <div class="flex gap-1 mt-1">
+                            <span
+                              class="px-1.5 py-0.5 bg-purple-100 text-purple-700 text-[9px] font-bold uppercase rounded border border-purple-200 block">Media
+                              / Broadcast</span>
+                            <span
+                              class="px-1.5 py-0.5 bg-yellow-100 text-yellow-700 text-[9px] font-bold uppercase rounded border border-yellow-200 block">Fragile</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td
+                        class="text-center font-mono-tech text-[13px] font-bold text-on-surface-variant/40 py-1 px-sm">—
+                      </td>
+                      <td
+                        class="text-center font-mono-tech text-[13px] font-bold text-on-surface-variant/40 py-1 px-sm">—
+                      </td>
+                      <td class="text-center font-mono-tech text-[13px] font-bold text-primary py-1 px-sm">01 <span
+                          class="text-[10px] text-on-surface-variant/40 font-normal">SET</span></td>
+                      <td class="text-right font-mono-tech font-black text-primary py-1 px-sm">
+                        <span class="weight-val" data-base-lbs="45.5">45.5</span> <span
+                          class="text-[10px] font-normal opacity-60 unit-label-upper">LB</span>
+                      </td>
+                      <td class="py-1 px-sm">
+                        <div class="relative w-32">
+                          <select
+                            class="w-full appearance-none bg-surface-container-high text-on-surface-variant text-[11px] font-bold rounded uppercase px-sm pr-6 border-none cursor-pointer py-2.5">
+                            <option>Pit 1 (FWD)</option>
+                            <option>Pit 2 (FWD)</option>
+                            <option>Pit 3 (AFT)</option>
+                            <option>Pit 4 (AFT)</option>
+                            <option selected="">Unassigned</option>
+                          </select>
+                          <span
+                            class="material-symbols-outlined absolute right-1.5 top-1/2 text-[14px] pointer-events-none -translate-y-1/2">expand_more</span>
+                        </div>
+                      </td>
+                      <td class="text-right py-1 flex-shrink-0 px-sm w-16"><button
+                          class="material-symbols-outlined text-on-surface-variant/40 hover:text-secondary transition-colors mr-sm"
+                          data-icon="edit"
+                          onclick="const menu = document.getElementById('precision-edit-menu'); const row = this.closest('tr'); const name = row.querySelector('td:nth-child(2) span.font-bold').innerText; const weight = row.querySelector('.weight-val').dataset.baseLbs; const qty = row.querySelector('td:nth-child(5)').innerText.split(' ')[0]; document.getElementById('edit-item-name').value = name; document.getElementById('edit-item-weight').value = weight; document.getElementById('edit-item-qty').value = qty; menu.classList.remove('hidden'); menu.classList.add('flex');">edit</button><button
+                          class="material-symbols-outlined text-on-surface-variant/40 hover:text-error transition-colors"
+                          data-icon="delete"
+                          onclick="const modal = document.getElementById('delete-confirmation-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');">delete</button>
+                      </td>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+        </div>
+
+        <!-- Compartment Load Vectors & 3D Deck schematic -->
+        <div class="grid grid-cols-12 gap-gutter mt-gutter">
+          <!-- Pits Load Vectors (col-span-6) -->
+          <div class="col-span-12 lg:col-span-6 space-y-md">
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm flex-1">
+              <h3 class="font-mono-tech text-[11px] font-black text-primary uppercase tracking-[0.2em] mb-md flex items-center justify-between">
+                <span>Compartment Load Vectors</span>
+                <span class="px-2 py-0.5 bg-secondary/10 text-secondary text-[9px] rounded-full border border-secondary/20">Real-time Calculation</span>
+              </h3>
+              <div class="grid grid-cols-2 gap-sm">
+                <!-- Pit 1 Card -->
+                <div id="pit-card-1" onclick="filterTableByPit('Pit 1 (FWD)')" class="space-y-xs bg-surface-container-low/40 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-high transition-all p-sm">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="font-bold text-[12px]">Pit 1 (Forward)</p>
+                      <p class="font-mono-tech text-[8px] text-on-surface-variant uppercase font-bold">400 CU FT</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-mono-tech text-[12px] font-bold text-primary">
+                        <span id="pit-1-weight" class="weight-val" data-base-lbs="1072">1,072</span> <span class="text-[9px] font-normal opacity-40">/ <span id="pit-1-max-weight" class="weight-val" data-base-lbs="3000">3,000</span> <span class="unit-label-upper">LB</span></span>
+                      </p>
+                      <span id="pit-1-status" class="text-[8px] font-bold text-green-600">OPTIMAL</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                    <div id="pit-1-progress" class="h-full bg-secondary w-[35%] rounded-full"></div>
+                  </div>
+                </div>
+                <!-- Pit 2 Card -->
+                <div id="pit-card-2" onclick="filterTableByPit('Pit 2 (FWD)')" class="space-y-xs bg-surface-container-low/40 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-high transition-all p-sm">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="font-bold text-[12px]">Pit 2 (Forward)</p>
+                      <p class="font-mono-tech text-[8px] text-on-surface-variant uppercase font-bold">450 CU FT</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-mono-tech text-[12px] font-bold text-primary">
+                        <span id="pit-2-weight" class="weight-val" data-base-lbs="1320">1,320</span> <span class="text-[9px] font-normal opacity-40">/ <span id="pit-2-max-weight" class="weight-val" data-base-lbs="3500">3,500</span> <span class="unit-label-upper">LB</span></span>
+                      </p>
+                      <span id="pit-2-status" class="text-[8px] font-bold text-green-600">OPTIMAL</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                    <div id="pit-2-progress" class="h-full bg-secondary w-[37%] rounded-full"></div>
+                  </div>
+                </div>
+                <!-- Pit 3 Card -->
+                <div id="pit-card-3" onclick="filterTableByPit('Pit 3 (AFT)')" class="space-y-xs bg-surface-container-low/40 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-high transition-all p-sm">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="font-bold text-[12px]">Pit 3 (Aft)</p>
+                      <p class="font-mono-tech text-[8px] text-on-surface-variant uppercase font-bold">600 CU FT</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-mono-tech text-[12px] font-bold text-primary">
+                        <span id="pit-3-weight" class="weight-val" data-base-lbs="3250">3,250</span> <span class="text-[9px] font-normal opacity-40">/ <span id="pit-3-max-weight" class="weight-val" data-base-lbs="3500">3,500</span> <span class="unit-label-upper">LB</span></span>
+                      </p>
+                      <span id="pit-3-status" class="text-[8px] font-bold text-orange-500">WARNING</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                    <div id="pit-3-progress" class="h-full bg-orange-500 w-[92%] rounded-full"></div>
+                  </div>
+                </div>
+                <!-- Pit 4 Card -->
+                <div id="pit-card-4" onclick="filterTableByPit('Pit 4 (AFT)')" class="space-y-xs bg-surface-container-low/40 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-high transition-all p-sm">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="font-bold text-[12px]">Pit 4 (Aft)</p>
+                      <p class="font-mono-tech text-[8px] text-on-surface-variant uppercase font-bold">300 CU FT</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-mono-tech text-[12px] font-bold text-primary">
+                        <span id="pit-4-weight" class="weight-val" data-base-lbs="500">500</span> <span class="text-[9px] font-normal opacity-40">/ <span id="pit-4-max-weight" class="weight-val" data-base-lbs="2500">2,500</span> <span class="unit-label-upper">LB</span></span>
+                      </p>
+                      <span id="pit-4-status" class="text-[8px] font-bold text-green-600">OPTIMAL</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                    <div id="pit-4-progress" class="h-full bg-secondary w-[20%] rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Pit 3 Overload Warning Banner -->
+              <div id="pit-3-warning-box" class="hidden mt-md bg-error-container/40 border border-error/20 p-sm rounded-lg flex items-center gap-sm">
+                <span class="material-symbols-outlined text-error text-[20px]">warning</span>
+                <div>
+                  <p class="text-[10px] font-bold text-error uppercase leading-none">High Load Warning: Pit 3</p>
+                  <p class="text-[10px] text-on-error-container/80 mt-1">Weight distribution in Aft Pit 3 is near limits. Consider reallocating to Pit 1 or 2 to optimize CG limits.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+          <!-- 3D Schematic / SVG Layout (col-span-6) -->
+          <div class="col-span-12 lg:col-span-6">
+            <section class="bg-[#0b1c30] border border-outline-variant rounded-xl p-lg shadow-sm text-white flex flex-col h-full relative overflow-hidden group">
+              <div class="z-10 flex justify-between items-start">
+                <div>
+                  <span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Interactive Loadmap</span>
+                  <h3 class="text-[16px] font-black tracking-tight uppercase mt-1">Top-Down Compartment Grid</h3>
+                </div>
+                <div class="flex items-center gap-xs text-[10px] font-bold text-secondary bg-white/5 px-2 py-0.5 rounded">
+                  <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> ACTIVE MAP
+                </div>
+              </div>
+              <div class="flex-1 flex items-center justify-center p-md relative z-10 select-none">
+                <!-- SVG top-down aircraft schematic -->
+                <svg id="deck-schematic" class="w-full h-40" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Aircraft outline -->
+                  <path d="M20 60 C50 40, 80 30, 200 30 L360 30 C370 30, 380 40, 390 60 C380 80, 370 90, 360 90 L200 90 C80 90, 50 80, 20 60 Z" fill="#142844" stroke="#486082" stroke-width="2"></path>
+                  <!-- Wings -->
+                  <path d="M180 30 L220 5 L240 5 L210 30 Z" fill="#142844" stroke="#486082" stroke-width="1.5"></path>
+                  <path d="M180 90 L220 115 L240 115 L210 90 Z" fill="#142844" stroke="#486082" stroke-width="1.5"></path>
+                  <!-- Compartments (Pits) -->
+                  <!-- Pit 1 (FWD) -->
+                  <g id="svg-pit-1" onclick="filterTableByPit('Pit 1 (FWD)')" class="cursor-pointer hover:opacity-80 transition-opacity">
+                    <rect x="90" y="40" width="50" height="40" rx="3" fill="#0058be" fill-opacity="0.6" stroke="#d8e2ff" stroke-width="1.5"></rect>
+                    <text x="115" y="62" fill="#ffffff" font-size="9" font-family="Geist" font-weight="bold" text-anchor="middle">PIT 1</text>
+                    <text id="svg-pit-1-wt" x="115" y="73" fill="#ffffff" font-size="7" font-family="Geist" font-weight="bold" text-anchor="middle" opacity="0.8">0 LB</text>
+                  </g>
+                  <!-- Pit 2 (FWD) -->
+                  <g id="svg-pit-2" onclick="filterTableByPit('Pit 2 (FWD)')" class="cursor-pointer hover:opacity-80 transition-opacity">
+                    <rect x="150" y="40" width="50" height="40" rx="3" fill="#0058be" fill-opacity="0.6" stroke="#d8e2ff" stroke-width="1.5"></rect>
+                    <text x="175" y="62" fill="#ffffff" font-size="9" font-family="Geist" font-weight="bold" text-anchor="middle">PIT 2</text>
+                    <text id="svg-pit-2-wt" x="175" y="73" fill="#ffffff" font-size="7" font-family="Geist" font-weight="bold" text-anchor="middle" opacity="0.8">0 LB</text>
+                  </g>
+                  <!-- Pit 3 (AFT) -->
+                  <g id="svg-pit-3" onclick="filterTableByPit('Pit 3 (AFT)')" class="cursor-pointer hover:opacity-80 transition-opacity">
+                    <rect x="230" y="40" width="50" height="40" rx="3" fill="#ea580c" fill-opacity="0.6" stroke="#ffdad6" stroke-width="1.5"></rect>
+                    <text x="255" y="62" fill="#ffffff" font-size="9" font-family="Geist" font-weight="bold" text-anchor="middle">PIT 3</text>
+                    <text id="svg-pit-3-wt" x="255" y="73" fill="#ffffff" font-size="7" font-family="Geist" font-weight="bold" text-anchor="middle" opacity="0.8">0 LB</text>
+                  </g>
+                  <!-- Pit 4 (AFT) -->
+                  <g id="svg-pit-4" onclick="filterTableByPit('Pit 4 (AFT)')" class="cursor-pointer hover:opacity-80 transition-opacity">
+                    <rect x="290" y="40" width="50" height="40" rx="3" fill="#0058be" fill-opacity="0.6" stroke="#d8e2ff" stroke-width="1.5"></rect>
+                    <text x="315" y="62" fill="#ffffff" font-size="9" font-family="Geist" font-weight="bold" text-anchor="middle">PIT 4</text>
+                    <text id="svg-pit-4-wt" x="315" y="73" fill="#ffffff" font-size="7" font-family="Geist" font-weight="bold" text-anchor="middle" opacity="0.8">0 LB</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="absolute bottom-2 left-2 z-10 flex gap-sm text-[8px] font-bold text-white/50">
+                <button onclick="clearSchematicFilter()" class="hover:text-white transition-colors bg-white/5 px-2 py-0.5 rounded">Reset Filter</button>
+                <span>• Click pits to filter table rows</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Toggle Drawer Elements logic
+      const menuBtn = document.getElementById('menu-btn');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const drawerOverlay = document.getElementById('drawer-overlay');
+      const navDrawer = document.getElementById('nav-drawer');
+
+      function openDrawer() {
+        navDrawer.classList.remove('-translate-x-full');
+        navDrawer.classList.add('translate-x-0');
+        drawerOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        drawerOverlay.classList.add('opacity-100', 'pointer-events-auto');
+      }
+
+      function closeDrawer() {
+        navDrawer.classList.remove('translate-x-0');
+        navDrawer.classList.add('-translate-x-full');
+        drawerOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+        drawerOverlay.classList.add('opacity-0', 'pointer-events-none');
+      }
+
+      if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+      if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+      // Auto-highlight active nav link
+      const pathName = window.location.pathname.split('/').pop() || 'index.html';
+      const drawerLinks = document.querySelectorAll('#nav-drawer nav a');
+      drawerLinks.forEach(link => {
+        const href = link.getAttribute('href') || '';
+        const hrefFile = href.split('/').pop();
+        if (hrefFile === pathName || (pathName === 'equip.html' && hrefFile === 'equip.html')) {
+          link.classList.add('bg-primary/10', 'text-primary', 'font-black');
+          const icon = link.querySelector('.material-symbols-outlined');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+        }
+      });
+
+      // Data model initialization
+      const DEFAULT_PAYLOAD_ITEMS = [
+        { id: 'TK-8902', name: 'Advanced Trauma Med-Station', category: 'Medical / Trauma', qty: 4, unitWeight: 32, allocation: 'Pit 1 (FWD)', hold: 'FWD', priority: 'Critical Medical', priorityTag: 'Priority 1' },
+        { id: 'EQ-5512', name: 'Team Apparel Trunk (2024 Series)', category: 'Game Day Essentials', qty: 26, unitWeight: 30, allocation: 'Pit 2 (FWD)', hold: 'FWD', priority: 'Game Day Essential', priorityTag: 'Team Default' },
+        { id: 'AV-4421', name: 'Encrypted Comms Suite (Sat-Link)', category: 'Media / Broadcasting', qty: 1, unitWeight: 45.5, allocation: 'Unassigned', hold: 'MID', priority: 'Media / Broadcast', priorityTag: 'Fragile' }
+      ];
+
+      if (!localStorage.getItem('aerolink_payload_items')) {
+        localStorage.setItem('aerolink_payload_items', JSON.stringify(DEFAULT_PAYLOAD_ITEMS));
+      }
+
+      // Unit Conversion Logic
+      const LBS_TO_KG = 0.453592;
+      let currentUnit = 'LBS';
+
+      const unitButtons = document.querySelectorAll('.unit-toggle-btn');
+      const labels = document.querySelectorAll('.unit-label');
+      const labelsUpper = document.querySelectorAll('.unit-label-upper');
+
+      function updateUnits(unit) {
+        currentUnit = unit;
+
+        unitButtons.forEach(btn => {
+          if (btn.dataset.unit === unit) {
+            btn.classList.add('bg-primary', 'text-on-primary');
+            btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+          } else {
+            btn.classList.remove('bg-primary', 'text-on-primary');
+            btn.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+          }
+        });
+
+        const weightElements = document.querySelectorAll('.weight-val');
+        weightElements.forEach(el => {
+          const baseLbs = parseFloat(el.dataset.baseLbs);
+          if (isNaN(baseLbs)) return;
+          let displayVal = (unit === 'KGS') ? baseLbs * LBS_TO_KG : baseLbs;
+
+          // Format with commas and appropriate decimal places
+          const formatted = new Intl.NumberFormat('en-US', {
+            minimumFractionDigits: baseLbs % 1 === 0 ? 0 : 1,
+            maximumFractionDigits: 1
+          }).format(displayVal);
+
+          el.textContent = formatted;
+        });
+
+        labels.forEach(label => {
+          label.textContent = unit.toLowerCase();
+        });
+
+        labelsUpper.forEach(label => {
+          label.textContent = unit === 'KGS' ? 'KG' : 'LB';
+        });
+      }
+
+      unitButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateUnits(btn.dataset.unit);
+        });
+      });
+
+      // Main Load, Calculate, and Render Function
+      function calculateAndRender() {
+        const flights = JSON.parse(localStorage.getItem('aerolink_flights')) || [];
+        const activeFlight = flights.find(f => f.status.toUpperCase() !== 'COMPLETED') || flights[0];
+
+        // Bind Active Flight Headers
+        if (activeFlight) {
+          document.getElementById('flight-no').innerText = activeFlight.id;
+          const carrierBadge = document.getElementById('flight-carrier');
+          if (carrierBadge) carrierBadge.innerText = activeFlight.carrier || 'Astros Team Charter';
+          document.getElementById('flight-route').innerHTML = `
+            <span class="material-symbols-outlined text-[14px]">location_on</span> ${activeFlight.from}
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span> ${activeFlight.to}
+          `;
+          const paxCount = activeFlight.manifest ? activeFlight.manifest.length : 50;
+          document.getElementById('flight-pax-count').innerText = paxCount;
+          document.getElementById('flight-departure').innerText = activeFlight.time;
+          document.getElementById('flight-aircraft').innerText = activeFlight.aircraft;
+          document.getElementById('flight-tail').innerText = activeFlight.tail;
+        }
+
+        // Load Cargo Items
+        const items = JSON.parse(localStorage.getItem('aerolink_payload_items')) || DEFAULT_PAYLOAD_ITEMS;
+
+        // Baselines
+        const basePit1 = 1072;
+        const basePit2 = 1320;
+        const basePit3 = 3250;
+        const basePit4 = 500;
+
+        // Pit limits
+        const maxPit1 = 3000;
+        const maxPit2 = 3500;
+        const maxPit3 = 3500;
+        const maxPit4 = 2500;
+
+        // Cargo calculations
+        let cargoPit1 = 0;
+        let cargoPit2 = 0;
+        let cargoPit3 = 0;
+        let cargoPit4 = 0;
+        let cargoUnassigned = 0;
+
+        items.forEach(item => {
+          // Normalize allocation & hold schemas
+          if (!item.allocation && item.hold) {
+            if (item.hold === 'FWD') item.allocation = 'Pit 1 (FWD)';
+            else if (item.hold === 'MID') item.allocation = 'Pit 2 (FWD)';
+            else item.allocation = 'Pit 3 (AFT)';
+          }
+          if (item.allocation && !item.hold) {
+            if (item.allocation.includes('FWD')) item.hold = 'FWD';
+            else if (item.allocation.includes('AFT')) item.hold = 'AFT';
+            else item.hold = 'MID';
+          }
+
+          const wt = Number(item.qty) * Number(item.unitWeight || item.weight || 0);
+          if (item.allocation === 'Pit 1 (FWD)') cargoPit1 += wt;
+          else if (item.allocation === 'Pit 2 (FWD)') cargoPit2 += wt;
+          else if (item.allocation === 'Pit 3 (AFT)') cargoPit3 += wt;
+          else if (item.allocation === 'Pit 4 (AFT)') cargoPit4 += wt;
+          else cargoUnassigned += wt;
+        });
+
+        const totPit1 = basePit1 + cargoPit1;
+        const totPit2 = basePit2 + cargoPit2;
+        const totPit3 = basePit3 + cargoPit3;
+        const totPit4 = basePit4 + cargoPit4;
+
+        // Update Pit weights in DOM
+        document.getElementById('pit-1-weight').dataset.baseLbs = totPit1;
+        document.getElementById('pit-2-weight').dataset.baseLbs = totPit2;
+        document.getElementById('pit-3-weight').dataset.baseLbs = totPit3;
+        document.getElementById('pit-4-weight').dataset.baseLbs = totPit4;
+
+        // Pct and Progress updates
+        const pct1 = Math.round((totPit1 / maxPit1) * 100);
+        const pct2 = Math.round((totPit2 / maxPit2) * 100);
+        const pct3 = Math.round((totPit3 / maxPit3) * 100);
+        const pct4 = Math.round((totPit4 / maxPit4) * 100);
+
+        // Update Progress Bar DOM elements
+        document.getElementById('pit-1-progress').style.width = `${Math.min(pct1, 100)}%`;
+        document.getElementById('pit-2-progress').style.width = `${Math.min(pct2, 100)}%`;
+        document.getElementById('pit-3-progress').style.width = `${Math.min(pct3, 100)}%`;
+        document.getElementById('pit-4-progress').style.width = `${Math.min(pct4, 100)}%`;
+
+        // Update SVG Pit Rect Fills and Weight texts
+        updateSvgPit('svg-pit-1', 'svg-pit-1-wt', pct1, totPit1);
+        updateSvgPit('svg-pit-2', 'svg-pit-2-wt', pct2, totPit2);
+        updateSvgPit('svg-pit-3', 'svg-pit-3-wt', pct3, totPit3);
+        updateSvgPit('svg-pit-4', 'svg-pit-4-wt', pct4, totPit4);
+
+        // Sync back to aerolink_equipment for dashboard
+        const syncEquipment = [
+          { id: 'eq-1', name: 'Forward Hold', zone: 'FWD', weight: totPit1 + totPit2, maxWeight: maxPit1 + maxPit2 },
+          { id: 'eq-2', name: 'Middle Hold', zone: 'MID', weight: cargoUnassigned, maxWeight: 7000 },
+          { id: 'eq-3', name: 'Rear Hold', zone: 'AFT', weight: totPit3 + totPit4, maxWeight: maxPit3 + maxPit4 }
+        ];
+        localStorage.setItem('aerolink_equipment', JSON.stringify(syncEquipment));
+        window.dispatchEvent(new Event('storage'));
+
+        // Style and Status Label updates
+        updatePitCardStatus('pit-card-1', 'pit-1-status', pct1, 'OPTIMAL', 'STABLE');
+        updatePitCardStatus('pit-card-2', 'pit-2-status', pct2, 'OPTIMAL', 'STABLE');
+        updatePitCardStatus('pit-card-3', 'pit-3-status', pct3, 'OPTIMAL', 'STABLE');
+        updatePitCardStatus('pit-card-4', 'pit-4-status', pct4, 'OPTIMAL', 'STABLE');
+
+        // Pit 3 warnings toggle
+        const warningBox = document.getElementById('pit-3-warning-box');
+        if (pct3 > 90) {
+          if (warningBox) warningBox.classList.remove('hidden');
+          const statusLbl = document.getElementById('pit-3-status');
+          if (statusLbl) {
+            statusLbl.className = 'text-[8px] font-black text-error animate-pulse flex items-center justify-end gap-1';
+            statusLbl.innerHTML = '<span class="material-symbols-outlined text-[10px]">report</span> OVERLOAD';
+          }
+          const card = document.getElementById('pit-card-3');
+          if (card) {
+            card.className = "space-y-xs bg-error-container/5 rounded-lg border border-error/50 cursor-pointer hover:bg-error/5 transition-all p-sm";
+          }
+          const progress = document.getElementById('pit-3-progress');
+          if (progress) {
+            progress.className = "h-full bg-error rounded-full";
+          }
+        } else {
+          if (warningBox) warningBox.classList.add('hidden');
+          const card = document.getElementById('pit-card-3');
+          if (card) {
+            card.className = "space-y-xs bg-surface-container-low/40 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-high transition-all p-sm";
+          }
+          const progress = document.getElementById('pit-3-progress');
+          if (progress) {
+            progress.className = "h-full bg-secondary rounded-full";
+          }
+        }
+
+        // Render Table Rows
+        const tbody = document.getElementById('cargo-tbody');
+        tbody.innerHTML = '';
+        items.forEach((item, index) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container-low transition-colors group cursor-pointer';
+          tr.dataset.index = index;
+
+          const aggMass = Number(item.qty) * Number(item.unitWeight || item.weight || 0);
+          
+          let badgeColorClass = 'bg-surface-container-high text-on-surface-variant';
+          if (item.category === 'Medical / Trauma') badgeColorClass = 'bg-red-100 text-red-700 border-red-200';
+          else if (item.category === 'Game Day Essentials') badgeColorClass = 'bg-blue-100 text-blue-700 border-blue-200';
+          else if (item.category === 'Media / Broadcasting') badgeColorClass = 'bg-purple-100 text-purple-700 border-purple-200';
+
+          tr.innerHTML = `
+            <td class="font-mono-tech text-[11px] text-secondary font-bold py-1.5 px-sm">#${item.id}</td>
+            <td class="py-1.5 px-sm min-w-[220px]">
+              <div class="flex flex-col">
+                <span class="font-bold text-on-surface text-[13px] block">${item.name}</span>
+                <div class="flex gap-1 mt-1">
+                  <span class="px-1.5 py-0.5 text-[9px] font-bold uppercase rounded border ${badgeColorClass} block">${item.priority || item.category}</span>
+                  <span class="px-1.5 py-0.5 bg-surface-container-high text-on-surface-variant text-[9px] font-bold uppercase rounded border border-outline-variant/50 block">${item.priorityTag || 'Standard'}</span>
+                </div>
+              </div>
+            </td>
+            <td class="text-center font-mono-tech text-[13px] font-bold text-on-surface-variant/40 py-1.5 px-sm">—</td>
+            <td class="text-center font-mono-tech text-[13px] font-bold text-on-surface-variant/40 py-1.5 px-sm">—</td>
+            <td class="text-center font-mono-tech text-[13px] font-bold text-primary py-1.5 px-sm">${String(item.qty).padStart(2, '0')} <span class="text-[10px] text-on-surface-variant/40 font-normal">PCS</span></td>
+            <td class="text-right font-mono-tech font-black text-primary py-1.5 px-sm">
+              <span class="weight-val" data-base-lbs="${aggMass}">${aggMass}</span> <span class="text-[10px] font-normal opacity-60 unit-label-upper">LB</span>
+            </td>
+            <td class="py-1.5 px-sm">
+              <div class="relative w-36">
+                <select class="allocation-select w-full appearance-none bg-secondary-container text-on-secondary-container text-[11px] font-bold rounded uppercase px-sm pr-6 border-none cursor-pointer py-2.5" data-index="${index}">
+                  <option ${item.allocation === 'Pit 1 (FWD)' ? 'selected' : ''}>Pit 1 (FWD)</option>
+                  <option ${item.allocation === 'Pit 2 (FWD)' ? 'selected' : ''}>Pit 2 (FWD)</option>
+                  <option ${item.allocation === 'Pit 3 (AFT)' ? 'selected' : ''}>Pit 3 (AFT)</option>
+                  <option ${item.allocation === 'Pit 4 (AFT)' ? 'selected' : ''}>Pit 4 (AFT)</option>
+                  <option ${item.allocation === 'Unassigned' ? 'selected' : ''}>Unassigned</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-1.5 top-1/2 text-[14px] pointer-events-none -translate-y-1/2">expand_more</span>
+              </div>
+            </td>
+            <td class="text-right py-1.5 flex-shrink-0 px-sm w-16">
+              <button class="edit-row-btn material-symbols-outlined text-on-surface-variant/40 hover:text-secondary transition-colors mr-sm" data-index="${index}">edit</button>
+              <button class="delete-row-btn material-symbols-outlined text-on-surface-variant/40 hover:text-error transition-colors" data-index="${index}">delete</button>
+            </td>
+          `;
+
+          tbody.appendChild(tr);
+        });
+
+        // Dropdown changes handler
+        const selects = tbody.querySelectorAll('.allocation-select');
+        selects.forEach(select => {
+          select.addEventListener('change', (e) => {
+            const idx = e.target.dataset.index;
+            const newVal = e.target.value;
+            items[idx].allocation = newVal;
+            
+            // Sync hold key
+            if (newVal === 'Pit 1 (FWD)' || newVal === 'Pit 2 (FWD)') {
+              items[idx].hold = 'FWD';
+            } else if (newVal === 'Pit 3 (AFT)' || newVal === 'Pit 4 (AFT)') {
+              items[idx].hold = 'AFT';
+            } else {
+              items[idx].hold = 'MID';
+            }
+            
+            localStorage.setItem('aerolink_payload_items', JSON.stringify(items));
+            calculateAndRender();
+          });
+        });
+
+        // Edit row click event
+        const editButtons = tbody.querySelectorAll('.edit-row-btn');
+        editButtons.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = btn.dataset.index;
+            const item = items[idx];
+            document.getElementById('edit-item-name').value = item.name;
+            document.getElementById('edit-item-weight').value = item.unitWeight || item.weight;
+            document.getElementById('edit-item-qty').value = item.qty;
+            document.getElementById('edit-item-category').value = item.category;
+            
+            // Set current index on modal
+            const editModal = document.getElementById('precision-edit-menu');
+            editModal.dataset.editIndex = idx;
+            editModal.classList.remove('hidden');
+            editModal.classList.add('flex');
+          });
+        });
+
+        // Delete row click event
+        const deleteButtons = tbody.querySelectorAll('.delete-row-btn');
+        deleteButtons.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = btn.dataset.index;
+            const deleteModal = document.getElementById('delete-confirmation-modal');
+            deleteModal.dataset.deleteIndex = idx;
+            deleteModal.classList.remove('hidden');
+            deleteModal.classList.add('flex');
+          });
+        });
+
+        // Run deck filters
+        renderFilteredCargoRows();
+
+        // Apply unit translation
+        updateUnits(currentUnit);
+      }
+
+      function updateSvgPit(gId, wtId, pct, totalWeight) {
+        const gEl = document.getElementById(gId);
+        const wtEl = document.getElementById(wtId);
+        if (!gEl) return;
+        const rect = gEl.querySelector('rect');
+        if (!rect) return;
+
+        let fillVal = '#0058be';
+        if (pct > 90) {
+          fillVal = '#ef4444';
+        } else if (pct > 75) {
+          fillVal = '#ea580c';
+        }
+        rect.setAttribute('fill', fillVal);
+
+        if (wtEl) {
+          const wtVal = (currentUnit === 'KGS') ? totalWeight * LBS_TO_KG : totalWeight;
+          const unitStr = (currentUnit === 'KGS') ? 'KG' : 'LB';
+          wtEl.textContent = `${Math.round(wtVal).toLocaleString()} ${unitStr}`;
+        }
+      }
+
+      // Pit status styles helper
+      function updatePitCardStatus(cardId, statusId, pct, optimalText, stableText) {
+        const card = document.getElementById(cardId);
+        const status = document.getElementById(statusId);
+        if (!card || !status) return;
+
+        if (pct > 90) {
+          return;
+        } else if (pct > 75) {
+          card.className = "space-y-xs bg-surface-container-low/40 rounded-lg border border-orange-400/50 cursor-pointer hover:bg-surface-container-high transition-all p-sm";
+          status.className = "text-[8px] font-bold text-orange-500 flex items-center justify-end gap-1";
+          status.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span> WARNING`;
+          const progress = card.querySelector('[id$="-progress"]');
+          if (progress) progress.className = "h-full bg-orange-500 rounded-full";
+        } else if (pct > 35) {
+          card.className = "space-y-xs bg-surface-container-low/40 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-high transition-all p-sm";
+          status.className = "text-[8px] font-bold text-green-600 flex items-center justify-end gap-1";
+          status.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> ${optimalText}`;
+          const progress = card.querySelector('[id$="-progress"]');
+          if (progress) progress.className = "h-full bg-secondary rounded-full";
+        } else {
+          card.className = "space-y-xs bg-surface-container-low/40 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-high transition-all p-sm";
+          status.className = "text-[8px] font-bold text-on-surface-variant flex items-center justify-end gap-1";
+          status.innerHTML = `LIGHT LOAD`;
+          const progress = card.querySelector('[id$="-progress"]');
+          if (progress) progress.className = "h-full bg-primary/40 rounded-full";
+        }
+      }
+
+      // Rapid entry Console submit handler
+      const addRowBtn = document.getElementById('add-row-btn');
+      if (addRowBtn) {
+        addRowBtn.addEventListener('click', () => {
+          const nameInput = document.getElementById('new-item-name');
+          const qtyInput = document.getElementById('new-item-qty');
+          const wtInput = document.getElementById('new-item-weight');
+          const categorySelect = document.getElementById('new-item-category');
+
+          const name = nameInput.value.trim();
+          const qty = parseInt(qtyInput.value);
+          const unitWeight = parseFloat(wtInput.value);
+          const category = categorySelect.value;
+
+          if (!name || isNaN(qty) || qty <= 0 || isNaN(unitWeight) || unitWeight <= 0) {
+            alert('Please fill out all cargo fields with valid values.');
+            return;
+          }
+
+          const items = JSON.parse(localStorage.getItem('aerolink_payload_items')) || DEFAULT_PAYLOAD_ITEMS;
+          const newId = 'EQ-' + Math.floor(1000 + Math.random() * 9000);
+
+          let priority = 'Standard Cargo';
+          let priorityTag = 'Standard';
+          if (category === 'Medical / Trauma') {
+            priority = 'Critical Medical';
+            priorityTag = 'Priority 1';
+          } else if (category === 'Game Day Essentials') {
+            priority = 'Game Day Essential';
+            priorityTag = 'Team Default';
+          } else if (category === 'Media / Broadcasting') {
+            priority = 'Media / Broadcast';
+            priorityTag = 'Fragile';
+          }
+
+          items.push({
+            id: newId,
+            name: name,
+            category: category,
+            qty: qty,
+            unitWeight: unitWeight,
+            weight: qty * unitWeight,
+            allocation: 'Unassigned',
+            hold: 'MID',
+            priority: priority,
+            priorityTag: priorityTag
+          });
+
+          localStorage.setItem('aerolink_payload_items', JSON.stringify(items));
+          
+          nameInput.value = '';
+          qtyInput.value = '1';
+          wtInput.value = '';
+
+          calculateAndRender();
+        });
+      }
+
+      // Modal Save changes handler
+      const saveEditBtn = document.getElementById('save-edit-btn');
+      if (saveEditBtn) {
+        saveEditBtn.addEventListener('click', () => {
+          const editModal = document.getElementById('precision-edit-menu');
+          const idx = editModal.dataset.editIndex;
+          if (idx === undefined) return;
+
+          const name = document.getElementById('edit-item-name').value.trim();
+          const unitWeight = parseFloat(document.getElementById('edit-item-weight').value);
+          const qty = parseInt(document.getElementById('edit-item-qty').value);
+          const category = document.getElementById('edit-item-category').value;
+
+          if (!name || isNaN(qty) || qty <= 0 || isNaN(unitWeight) || unitWeight <= 0) {
+            alert('Please fill out all fields with valid values.');
+            return;
+          }
+
+          const items = JSON.parse(localStorage.getItem('aerolink_payload_items')) || DEFAULT_PAYLOAD_ITEMS;
+          const item = items[idx];
+          if (item) {
+            item.name = name;
+            item.unitWeight = unitWeight;
+            item.weight = unitWeight * qty;
+            item.qty = qty;
+            item.category = category;
+
+            if (category === 'Medical / Trauma') {
+              item.priority = 'Critical Medical';
+              item.priorityTag = 'Priority 1';
+            } else if (category === 'Game Day Essentials') {
+              item.priority = 'Game Day Essential';
+              item.priorityTag = 'Team Default';
+            } else if (category === 'Media / Broadcasting') {
+              item.priority = 'Media / Broadcast';
+              item.priorityTag = 'Fragile';
+            } else {
+              item.priority = 'Standard Cargo';
+              item.priorityTag = 'Standard';
+            }
+
+            localStorage.setItem('aerolink_payload_items', JSON.stringify(items));
+          }
+
+          editModal.classList.add('hidden');
+          calculateAndRender();
+        });
+      }
+
+      // Modal confirm delete handler
+      const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+      if (confirmDeleteBtn) {
+        confirmDeleteBtn.addEventListener('click', () => {
+          const deleteModal = document.getElementById('delete-confirmation-modal');
+          const idx = deleteModal.dataset.deleteIndex;
+          if (idx === undefined) return;
+
+          const items = JSON.parse(localStorage.getItem('aerolink_payload_items')) || DEFAULT_PAYLOAD_ITEMS;
+          items.splice(idx, 1);
+          localStorage.setItem('aerolink_payload_items', JSON.stringify(items));
+
+          deleteModal.classList.add('hidden');
+          deleteModal.classList.remove('flex');
+          calculateAndRender();
+        });
+      }
+
+      // Setup Search Bar Input Event
+      const cargoSearchInput = document.getElementById('cargo-search');
+      if (cargoSearchInput) {
+        cargoSearchInput.addEventListener('input', () => {
+          renderFilteredCargoRows();
+        });
+      }
+
+      // Listen for storage changes
+      window.addEventListener('storage', (e) => {
+        if (['aerolink_payload_items', 'aerolink_flights'].includes(e.key)) {
+          calculateAndRender();
+        }
+      });
+
+      // Run initial load
+      calculateAndRender();
+    });
+
+    // --- Action Bar Functions ---
+    function storeTemplate() {
+      localStorage.setItem('aerolink_cargo_template', localStorage.getItem('aerolink_payload_items'));
+      showToast("Current layout stored as cargo template.");
+    }
+
+    function sealAndDispatch() {
+      localStorage.setItem('aerolink_cargo_sealed_status', 'sealed');
+      window.dispatchEvent(new Event('storage'));
+      showToast("Manifest sealed & dispatched to flight crew.");
+    }
+
+    function printManifest() {
+      openCargoPreview();
+    }
+
+    function openCargoPreview() {
+      const modal = document.getElementById('cargoPreviewModal');
+      if (!modal) return;
+
+      const flights = JSON.parse(localStorage.getItem('aerolink_flights')) || [];
+      const activeFlight = flights.find(f => f.status.toUpperCase() !== 'COMPLETED') || flights[0];
+      
+      if (activeFlight) {
+        document.getElementById('print-flight-no').innerText = activeFlight.id || 'N/A';
+        document.getElementById('print-route').innerText = `${activeFlight.from} → ${activeFlight.to}`;
+        document.getElementById('print-aircraft').innerText = activeFlight.aircraft || 'N/A';
+        document.getElementById('print-tail').innerText = activeFlight.tail || 'N/A';
+        document.getElementById('print-departure').innerText = activeFlight.time || 'N/A';
+      }
+
+      const options = { day: '2-digit', month: 'short', year: 'numeric' };
+      document.getElementById('print-date').innerText = new Date().toLocaleDateString('en-US', options).replace(/ /g, '-');
+
+      const items = JSON.parse(localStorage.getItem('aerolink_payload_items')) || [];
+      const basePit1 = 1072;
+      const basePit2 = 1320;
+      const basePit3 = 3250;
+      const basePit4 = 500;
+
+      let cargoPit1 = 0;
+      let cargoPit2 = 0;
+      let cargoPit3 = 0;
+      let cargoPit4 = 0;
+      let cargoUnassigned = 0;
+
+      items.forEach(item => {
+        const wt = Number(item.qty) * Number(item.unitWeight || item.weight || 0);
+        if (item.allocation === 'Pit 1 (FWD)') cargoPit1 += wt;
+        else if (item.allocation === 'Pit 2 (FWD)') cargoPit2 += wt;
+        else if (item.allocation === 'Pit 3 (AFT)') cargoPit3 += wt;
+        else if (item.allocation === 'Pit 4 (AFT)') cargoPit4 += wt;
+        else cargoUnassigned += wt;
+      });
+
+      const totPit1 = basePit1 + cargoPit1;
+      const totPit2 = basePit2 + cargoPit2;
+      const totPit3 = basePit3 + cargoPit3;
+      const totPit4 = basePit4 + cargoPit4;
+
+      const fwdWeight = totPit1 + totPit2;
+      const midWeight = cargoUnassigned;
+      const aftWeight = totPit3 + totPit4;
+      const totalCargo = fwdWeight + midWeight + aftWeight;
+
+      const unit = currentUnit === 'KGS' ? 'KG' : 'LB';
+      const toDisplayWeight = (lbs) => {
+        const val = currentUnit === 'KGS' ? lbs * LBS_TO_KG : lbs;
+        return `${Math.round(val).toLocaleString()} ${unit}`;
+      };
+
+      document.getElementById('print-fwd-weight').innerText = toDisplayWeight(fwdWeight);
+      document.getElementById('print-mid-weight').innerText = toDisplayWeight(midWeight);
+      document.getElementById('print-aft-weight').innerText = toDisplayWeight(aftWeight);
+      document.getElementById('print-gross-weight').innerText = toDisplayWeight(totalCargo);
+
+      const tbody = document.getElementById('print-table-body');
+      tbody.innerHTML = '';
+
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-500 font-medium">No cargo items on this manifest.</td></tr>`;
+      } else {
+        items.forEach(item => {
+          const aggMass = Number(item.qty) * Number(item.unitWeight || item.weight || 0);
+          const tr = document.createElement('tr');
+          tr.className = 'border-b border-slate-200 text-xs text-slate-800';
+          tr.innerHTML = `
+            <td class="py-2 font-mono font-bold text-slate-900">#${item.id}</td>
+            <td class="py-2 font-medium">
+              <div>${item.name}</div>
+              <div class="text-[10px] text-slate-500 font-bold uppercase">${item.priority || item.category}</div>
+            </td>
+            <td class="py-2 text-center font-mono">${String(item.qty).padStart(2, '0')} PCS</td>
+            <td class="py-2 text-right font-mono font-bold">${toDisplayWeight(aggMass)}</td>
+            <td class="py-2 text-right font-bold uppercase text-slate-700">${item.allocation}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // --- Dynamic Schematic Filters ---
+    let activeSchematicFilter = null;
+
+    function filterTableByPit(pitName) {
+      activeSchematicFilter = pitName;
+      
+      const pits = ['Pit 1 (FWD)', 'Pit 2 (FWD)', 'Pit 3 (AFT)', 'Pit 4 (AFT)'];
+      pits.forEach((p, idx) => {
+        const svgEl = document.getElementById(`svg-pit-${idx + 1}`);
+        if (svgEl) {
+          const rect = svgEl.querySelector('rect');
+          if (p === pitName) {
+            rect.setAttribute('stroke', '#fefcff');
+            rect.setAttribute('stroke-width', '2.5');
+          } else {
+            rect.setAttribute('stroke', '#d8e2ff');
+            rect.setAttribute('stroke-width', '1.5');
+          }
+        }
+      });
+      
+      renderFilteredCargoRows();
+    }
+
+    function clearSchematicFilter() {
+      activeSchematicFilter = null;
+      const pits = ['Pit 1 (FWD)', 'Pit 2 (FWD)', 'Pit 3 (AFT)', 'Pit 4 (AFT)'];
+      pits.forEach((p, idx) => {
+        const svgEl = document.getElementById(`svg-pit-${idx + 1}`);
+        if (svgEl) {
+          const rect = svgEl.querySelector('rect');
+          rect.setAttribute('stroke', '#d8e2ff');
+          rect.setAttribute('stroke-width', '1.5');
+        }
+      });
+      renderFilteredCargoRows();
+    }
+
+    function renderFilteredCargoRows() {
+      const query = (document.getElementById('cargo-search')?.value || '').toLowerCase().trim();
+      const tbody = document.getElementById('cargo-tbody');
+      const rows = tbody.querySelectorAll('tr');
+      rows.forEach(row => {
+        const select = row.querySelector('.allocation-select');
+        const idText = row.querySelector('td:nth-child(1)')?.textContent?.toLowerCase() || '';
+        const descText = row.querySelector('td:nth-child(2)')?.textContent?.toLowerCase() || '';
+        const matchesSearch = !query || idText.includes(query) || descText.includes(query);
+        const matchesSchematic = !activeSchematicFilter || (select && select.value === activeSchematicFilter);
+        
+        if (matchesSearch && matchesSchematic) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    }
+
+    // --- Toast Control ---
+    function showToast(message) {
+      let toast = document.getElementById('successToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'successToast';
+        toast.className = 'fixed bottom-8 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-3 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-full shadow-2xl translate-y-24 transition-transform duration-300 pointer-events-none';
+        toast.innerHTML = `
+          <span class="material-symbols-outlined text-green-400">check_circle</span>
+          <span class="text-body-sm font-medium" id="toastMessage"></span>
+        `;
+        document.body.appendChild(toast);
+      }
+      
+      document.getElementById('toastMessage').innerText = message;
+      toast.classList.remove('translate-y-24');
+      toast.classList.add('translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24');
+        toast.classList.remove('translate-y-0');
+      }, 3000);
+    }
+  </script>
+  <div class="fixed inset-0 z-[100] hidden items-center justify-center p-md" id="delete-confirmation-modal">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+    <div
+      class="relative bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in duration-200">
+      <div class="p-lg border-b border-outline-variant bg-surface-container-low flex items-center gap-md">
+        <div class="w-10 h-10 bg-error/10 text-error flex items-center justify-center rounded-full">
+          <span class="material-symbols-outlined">warning</span>
+        </div>
+        <h3 class="font-headline-md text-[18px] font-black text-primary uppercase tracking-tight">Confirm Deletion</h3>
+      </div>
+      <div class="p-lg">
+        <p class="text-on-surface-variant text-body-md">Are you sure you want to delete this item? This action cannot be
+          undone and will affect the current flight manifest calculations.</p>
+      </div>
+      <div class="p-lg bg-surface-container-low/50 flex justify-end gap-md">
+        <button
+          class="px-lg py-2.5 bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest transition-all rounded-lg text-on-surface font-bold text-[12px] uppercase tracking-wider"
+          onclick="document.getElementById('delete-confirmation-modal').classList.add('hidden'); document.getElementById('delete-confirmation-modal').classList.remove('flex')">
+          Cancel
+        </button>
+        <button id="confirm-delete-btn"
+          class="px-lg py-2.5 bg-error text-white hover:bg-red-700 transition-all rounded-lg font-black text-[12px] uppercase tracking-wider shadow-lg">
+          Delete Item
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="fixed inset-0 z-[100] hidden items-center justify-center p-md" id="precision-edit-menu">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="this.parentElement.classList.add('hidden')">
+    </div>
+    <div
+      class="relative bg-surface-container-lowest/90 backdrop-blur-xl border border-outline-variant rounded-xl shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in duration-200">
+      <div
+        class="p-md px-lg border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-secondary">edit_square</span>
+          <h3 class="font-label-md text-label-md font-bold text-primary uppercase tracking-wider">Precision Edit</h3>
+        </div>
+        <button class="text-on-surface-variant hover:text-error transition-colors"
+          onclick="this.closest('#precision-edit-menu').classList.add('hidden')">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="p-lg grid grid-cols-2 gap-md">
+        <div class="col-span-2 space-y-xs">
+          <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Item Name</label>
+          <input
+            class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-medium"
+            id="edit-item-name" type="text" value="">
+        </div>
+        <div class="space-y-xs">
+          <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Weight (LB)</label>
+          <input
+            class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-mono-tech"
+            id="edit-item-weight" type="number" value="">
+        </div>
+        <div class="space-y-xs">
+          <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Quantity</label>
+          <input
+            class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm font-mono-tech"
+            id="edit-item-qty" type="number" value="">
+        </div>
+        <div class="col-span-2 space-y-xs">
+          <label class="font-mono-tech text-[10px] text-on-surface-variant uppercase font-bold ml-1">Category</label>
+          <select
+            class="w-full bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-secondary/50 rounded-lg p-sm text-body-sm py-2.5"
+            id="edit-item-category">
+            <option>Game Day Essentials</option>
+            <option>Medical / Trauma</option>
+            <option>Media / Broadcasting</option>
+            <option>Team Gear</option>
+            <option>PAX Checked Bag</option>
+          </select>
+        </div>
+      </div>
+      <div class="p-lg bg-surface-container-low/50 flex justify-end gap-md">
+        <button
+          class="px-lg py-2.5 bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest transition-all rounded-lg text-on-surface font-bold text-[12px] uppercase tracking-wider"
+          onclick="document.getElementById('precision-edit-menu').classList.add('hidden')">
+          Cancel
+        </button>
+        <button id="save-edit-btn"
+          class="px-lg py-2.5 bg-secondary text-white hover:bg-secondary/90 transition-all rounded-lg font-black text-[12px] uppercase tracking-wider shadow-lg">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cargo Manifest Print Preview Modal -->
+  <div class="fixed inset-0 z-[100] hidden items-center justify-center p-md overflow-y-auto" id="cargoPreviewModal">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="document.getElementById('cargoPreviewModal').classList.add('hidden'); document.getElementById('cargoPreviewModal').classList.remove('flex')"></div>
+    <div class="relative bg-surface-container-lowest border border-outline-variant rounded-xl shadow-2xl max-w-4xl w-full my-8 z-10 overflow-hidden flex flex-col transform transition-all duration-300">
+      <div class="p-md px-lg border-b border-outline-variant bg-surface-container-low flex items-center justify-between no-print">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-secondary">print</span>
+          <h3 class="font-label-md text-label-md font-bold text-primary uppercase tracking-wider">Cargo Manifest Print Preview</h3>
+        </div>
+        <button class="text-on-surface-variant hover:text-error transition-colors" onclick="document.getElementById('cargoPreviewModal').classList.add('hidden'); document.getElementById('cargoPreviewModal').classList.remove('flex')">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <!-- Printable area -->
+      <div class="p-lg overflow-y-auto max-h-[70vh] space-y-lg bg-white text-slate-900 font-body-sm" id="printableCargoContent">
+        <!-- Print Header -->
+        <div class="flex justify-between items-start border-b-2 border-slate-900 pb-md">
+          <div>
+            <h2 class="text-2xl font-black tracking-tight text-slate-950 uppercase">ASTROS AIR OPS</h2>
+            <p class="text-xs font-mono font-bold text-slate-500">OFFICIAL LOAD &amp; CARGO MANIFEST</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] font-mono font-bold text-slate-400">MANIFEST DATE</p>
+            <p class="text-xs font-mono font-bold text-slate-900" id="print-date">16-Jun-2026</p>
+          </div>
+        </div>
+
+        <!-- Flight Meta Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-md border-b border-slate-200 pb-md text-left">
+          <div>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wide block">Flight Number</span>
+            <span class="text-sm font-mono font-bold text-slate-900" id="print-flight-no">N/A</span>
+          </div>
+          <div>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wide block">Route Segment</span>
+            <span class="text-sm font-bold text-slate-900" id="print-route">N/A</span>
+          </div>
+          <div>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wide block">Aircraft &amp; Tail</span>
+            <span class="text-sm font-bold text-slate-900"><span id="print-aircraft">N/A</span> (<span id="print-tail" class="font-mono text-secondary">N/A</span>)</span>
+          </div>
+          <div>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wide block">Scheduled Departure</span>
+            <span class="text-sm font-mono font-bold text-slate-900" id="print-departure">N/A</span>
+          </div>
+        </div>
+
+        <!-- Holds Distribution Summary Grid -->
+        <div>
+          <h4 class="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest mb-2 text-left">Compartment Weight Summary</h4>
+          <div class="grid grid-cols-4 gap-sm text-left">
+            <div class="border border-slate-200 p-sm rounded bg-slate-50">
+              <span class="text-[9px] font-bold text-slate-500 uppercase block">FWD Hold</span>
+              <span class="text-sm font-mono font-bold text-slate-950" id="print-fwd-weight">0 LB</span>
+            </div>
+            <div class="border border-slate-200 p-sm rounded bg-slate-50">
+              <span class="text-[9px] font-bold text-slate-500 uppercase block">MID Hold</span>
+              <span class="text-sm font-mono font-bold text-slate-950" id="print-mid-weight">0 LB</span>
+            </div>
+            <div class="border border-slate-200 p-sm rounded bg-slate-50">
+              <span class="text-[9px] font-bold text-slate-500 uppercase block">AFT Hold</span>
+              <span class="text-sm font-mono font-bold text-slate-950" id="print-aft-weight">0 LB</span>
+            </div>
+            <div class="border border-slate-900 border-2 p-sm rounded bg-slate-950 text-white">
+              <span class="text-[9px] font-bold text-slate-300 uppercase block">Gross Weight</span>
+              <span class="text-sm font-mono font-black" id="print-gross-weight">0 LB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Cargo Items Table -->
+        <div>
+          <h4 class="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest mb-2 text-left">Detailed Cargo Manifest</h4>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-900 text-[10px] font-mono text-slate-500 uppercase">
+                <th class="py-1">System ID</th>
+                <th class="py-1 font-mono">Description &amp; Priority</th>
+                <th class="py-1 text-center font-mono">Quantity</th>
+                <th class="py-1 text-right font-mono">Agg. Mass</th>
+                <th class="py-1 text-right font-mono">Hold Position</th>
+              </tr>
+            </thead>
+            <tbody id="print-table-body" class="divide-y divide-slate-100">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Signature Lines -->
+        <div class="grid grid-cols-2 gap-xl pt-lg border-t border-slate-200 text-left">
+          <div>
+            <div class="border-b border-slate-900 h-10 w-full"></div>
+            <span class="text-[9px] font-bold text-slate-500 uppercase block mt-1">Loadmaster Signature</span>
+          </div>
+          <div>
+            <div class="border-b border-slate-900 h-10 w-full"></div>
+            <span class="text-[9px] font-bold text-slate-500 uppercase block mt-1">Captain Signature (Acceptance of Load)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="p-md px-lg bg-surface-container-low/50 border-t border-outline-variant flex justify-end gap-md no-print">
+        <button type="button" class="px-lg py-2.5 bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest transition-all rounded-lg text-on-surface font-bold text-[12px] uppercase tracking-wider" onclick="document.getElementById('cargoPreviewModal').classList.add('hidden'); document.getElementById('cargoPreviewModal').classList.remove('flex')">Close Preview</button>
+        <button type="button" class="px-lg py-2.5 bg-secondary text-white hover:bg-secondary/90 transition-all rounded-lg font-black text-[12px] uppercase tracking-wider shadow-lg flex items-center gap-xs" onclick="window.print()">
+          <span class="material-symbols-outlined text-sm">print</span>Print Manifest
+        </button>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

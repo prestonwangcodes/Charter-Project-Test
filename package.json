@@ -1,0 +1,17 @@
+{
+  "name": "aerolink-charter-dashboard",
+  "version": "1.0.0",
+  "description": "Premium Private Jet Charter Dashboard Prototype",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y http-server -o"
+  },
+  "keywords": [
+    "charter",
+    "dashboard",
+    "private-flight",
+    "prototype"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}

@@ -1,0 +1,54 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #eceef0;
+  /* surface-container */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.glass-nav {
+  background: rgba(247, 249, 251, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.card-shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.gradient-orange {
+  background: linear-gradient(135deg, #2170e4 0%, #0058be 100%);
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+}
+
+.glass-track {
+  background: rgba(0, 0, 0, 0.05);
+  backdrop-filter: inset(2px);
+}
+
+@keyframes fadeInWelcome {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-welcome {
+  opacity: 0;
+  animation: fadeInWelcome 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
